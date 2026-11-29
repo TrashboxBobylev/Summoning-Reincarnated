@@ -163,7 +163,6 @@ public class StationaryStaff extends Staff {
                         try {
                             if (staff.summon(curUser, target)) {
                                 Sample.INSTANCE.play( Assets.Sounds.ZAP );
-                                staff.staffUsed();
                             }
                         } catch (Exception e) {
                             ShatteredPixelDungeon.reportException(e);
@@ -243,6 +242,7 @@ public class StationaryStaff extends Staff {
                 if (owner.hasTalent(Talent.NEWBORN_MOTIVATION)){
                     Buff.affect(minion, Empowered.class, 25 * owner.pointsInTalent(Talent.NEWBORN_MOTIVATION));
                 }
+                staffUsed();
             } else {
                 minion.HT = hp(type());
                 ((StationaryMinion)minion).useResource(1);
