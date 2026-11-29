@@ -34,6 +34,7 @@ import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroPerk;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -118,11 +119,17 @@ public class WndRanking extends WndTabbed {
 
 		if (Dungeon.hero != null) {
 			Icons[] icons =
-					{Icons.RANKINGS, Icons.TALENT, Icons.BACKPACK_LRG, Icons.BADGES, Icons.CONDUCTS_COLOR};
+					{Icons.RANKINGS, Icons.TALENT, Icons.BACKPACK_LRG, Icons.BADGES, Icons.CONDUCTS_COLOR, Icons.RANDOM_HERO};
 			Group[] pages =
-					{new StatsTab(), new TalentsTab(), new ItemsTab(), new BadgesTab(), null};
+					{new StatsTab(), new TalentsTab(), new ItemsTab(), new BadgesTab(), null, null};
 
 			if (Dungeon.challenges != 0 || Dungeon.conducts.isConductedAtAll()) pages[4] = new ChallengesTab();
+			if (HeroPerk.menuAvailable()){
+				int neededPage = 4;
+				if (pages[4] != null)
+					neededPage = 5;
+				pages[neededPage] = new PerksTab();
+			}
 
 			for (int i = 0; i < pages.length; i++) {
 
@@ -555,6 +562,81 @@ public class WndRanking extends WndTabbed {
             }
 
             content.setSize(WIDTH, pos);
+		}
+
+	}
+
+	private class PerksTab extends Group{
+
+		private static final int GAP = 4;
+
+		private float pos;
+		private ScrollPane perkList;
+		private ArrayList<PerksTab.PerkSlot> slots = new ArrayList<>();
+
+		public PerksTab(){
+			camera = WndRanking.this.camera;
+
+			perkList = new ScrollPane( new Component() );
+			add(perkList);
+
+			setupList();
+			perkList.setRect(0, 0, WIDTH, HEIGHT);
+		}
+
+		private void setupList() {
+			Component content = perkList.content();
+			for (HeroPerk perk : Dungeon.hero.perks) {
+				PerkSlot slot = new PerkSlot(perk);
+				slot.setRect(0, pos, WIDTH, Math.max(16, slot.txt.height()));
+				if (slot.txt.height() > 16) {
+					slot.setPos(0, pos + (slot.txt.height() - 16)/1.5f);
+				}
+				content.add(slot);
+				slots.add(slot);
+				pos += GAP + slot.txt.height();
+			}
+			content.setSize(perkList.width(), pos);
+			perkList.setSize(perkList.width(), perkList.height());
+		}
+
+		private class PerkSlot extends Component {
+
+			private HeroPerk perk;
+
+			Image icon;
+			RenderedTextBlock txt;
+
+			public PerkSlot(HeroPerk perk ){
+				super();
+				this.perk = perk;
+
+				icon = perk.icon();
+				icon.y = this.y;
+				add( icon );
+
+				txt = PixelScene.renderTextBlock( perk.desc(), 6 );
+				txt.setPos(
+						Math.max(16, icon.width) + GAP-2,
+						this.y + (Math.max(16, icon.height) - txt.height()) / 2
+				);
+				PixelScene.align(txt);
+				add( txt );
+
+			}
+
+			@Override
+			protected void layout() {
+				super.layout();
+				icon.x = this.x + (16 - icon.width) / 2;
+				icon.y = this.y + (16 - icon.height) / 2;
+				txt.maxWidth((int)(width - Math.max(16, icon.width)));
+				txt.setPos(
+						Math.max(16, icon.width) + GAP-2,
+						this.y + (Math.max(16, icon.height) - txt.height()) / 2
+				);
+				PixelScene.align(txt);
+			}
 		}
 
 	}

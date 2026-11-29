@@ -29,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroPerk;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
@@ -55,14 +56,18 @@ import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public enum Rankings {
 	
@@ -279,6 +284,7 @@ public enum Rankings {
 	public static final String HANDLERS     = "handlers";
 	public static final String CHALLENGES   = "challenges";
 	public static final String MODE         = "mode";
+	public static final String PERKS        = "perks";
 	public static final String GAME_VERSION = "game_version";
 	public static final String SEED         = "seed";
 	public static final String CUSTOM_SEED	= "custom_seed";
@@ -365,6 +371,7 @@ public enum Rankings {
 		Dungeon.conducts.storeInBundle(rec.gameData);
 
 		rec.gameData.put( MODE, Dungeon.mode );
+		rec.gameData.put( PERKS, Dungeon.hero.perks.stream().map(Enum::name).toArray(String[]::new));
 
 		rec.gameData.put( GAME_VERSION, Dungeon.initialVersion );
 
@@ -406,6 +413,17 @@ public enum Rankings {
 		Dungeon.conducts.restoreFromBundle(rec.gameData);
 
 		Dungeon.mode = rec.mode;
+
+		if (data.contains(PERKS)){
+			Set<HeroPerk> perkies = Arrays.stream(data.getStringArray(PERKS)).map(HeroPerk::valueOf).collect(Collectors.toSet());
+			if (!perkies.isEmpty())
+				Dungeon.hero.perks = EnumSet.copyOf(perkies);
+		} else {
+			Dungeon.hero.perks = rec.heroClass.defaultPerks();
+			if (Dungeon.isChallenged(Conducts.Conduct.EVERYTHING)){
+				Dungeon.hero.perks.addAll(HeroPerk.omniheroPerks());
+			}
+		}
 
 		Dungeon.initialVersion = data.getInt(GAME_VERSION);
 
