@@ -170,7 +170,7 @@ public abstract class Mob extends Char {
 	public int defenseSkill = 0;
 	
 	public int EXP = 1;
-	public int maxLvl = Hero.MAX_LEVEL-1;
+	public int maxLvl = Hero.getMaxLevel() -1;
 	
 	public Char enemy;
 	protected int enemyID = -1; //used for save/restore
@@ -1220,7 +1220,7 @@ public abstract class Mob extends Char {
 				// after this enemy kills which reduce the amulet curse still grant 10 effective xp
 				// for the purposes of on-exp effects, see AscensionChallenge.processEnemyKill
 				if (Dungeon.hero.buff(AscensionChallenge.class) != null &&
-						exp == 0 && maxLvl > 0 && EXP > 0 && Dungeon.hero.lvl < Hero.MAX_LEVEL){
+						exp == 0 && maxLvl > 0 && EXP > 0 && Dungeon.hero.lvl < Hero.getMaxLevel()){
 					exp = Math.round(10 * spawningWeight());
 				}
 				if (hordeHead != -1) exp = 0;

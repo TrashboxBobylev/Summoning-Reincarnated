@@ -228,7 +228,7 @@ public class AscensionChallenge extends Buff implements DamageSource {
 
 		//if the hero is at the max level, grant them 10 effective xp per stack cleared
 		// for the purposes of on-xp gain effects
-		if (oldStacks > chal.stacks && Dungeon.hero.lvl == Hero.MAX_LEVEL){
+		if (oldStacks > chal.stacks && Dungeon.hero.lvl == Hero.getMaxLevel()){
 			Dungeon.hero.earnExp(Math.round(10*(oldStacks - chal.stacks)), chal.getClass());
 		}
 

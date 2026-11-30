@@ -259,7 +259,7 @@ public class Hero extends Char {
 		immunities.add(GonerField.class);
 	}
 	
-	public static final int MAX_LEVEL = 30;
+	private static final int MAX_LEVEL = 30;
 
 	public static final int STARTING_STR = 10;
 	public static final int STARTING_ATU = 1;
@@ -319,7 +319,7 @@ public class Hero extends Char {
 		
 		visibleEnemies = new ArrayList<>();
 	}
-	
+
 	public void updateHT( boolean boostHP ){
 		int curHT = HT;
 
@@ -2535,6 +2535,10 @@ public class Hero extends Char {
 
 		return true;
 	}
+
+	public static int getMaxLevel() {
+		return MAX_LEVEL;
+	}
 	
 	public void earnExp( int exp, Class source ) {
 
@@ -2634,7 +2638,7 @@ public class Hero extends Char {
 				buff(Talent.WandPreservationCounter.class).detach();
 			}
 
-			if (lvl < MAX_LEVEL) {
+			if (lvl < getMaxLevel()) {
 				lvl++;
 				levelUp = true;
 				
