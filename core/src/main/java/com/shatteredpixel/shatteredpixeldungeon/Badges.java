@@ -226,7 +226,8 @@ public class Badges {
 
 		BLITZ_UNLOCKED,
 		YAPD_UNLOCKED,
-		DIFFICULT_UNLOCKED;
+		DIFFICULT_UNLOCKED,
+		LOL_UNLOCKED;
 
 		public boolean meta;
 

@@ -26,7 +26,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
-import com.shatteredpixel.shatteredpixeldungeon.Conducts;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -91,8 +90,8 @@ public class DM300 extends Mob {
 	{
 		spriteClass = DM300Sprite.class;
 
-		HP = HT = Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL) ? 400 : 300;
-		if (Dungeon.mode == Dungeon.GameMode.IMPOSSIBLE)
+		HP = HT = Dungeon.badderBosses() ? 400 : 300;
+		if (Dungeon.mode == Dungeon.GameMode.IMPOSSIBLE || Dungeon.mode == Dungeon.GameMode.LOL)
 			HP = HT = (int) (HT * 1.75f);
 		EXP = 30;
 		defenseSkill = 15;
@@ -122,7 +121,7 @@ public class DM300 extends Mob {
 	public boolean chargeAnnounced = false;
 
 	private final int MIN_COOLDOWN = 5;
-	private final int MAX_COOLDOWN = Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL) ? 7 : 9;
+	private final int MAX_COOLDOWN = Dungeon.badderBosses() ? 7 : 9;
 
 	private int turnsSinceLastAbility = -1;
 	private int abilityCooldown = Random.NormalIntRange(MIN_COOLDOWN, MAX_COOLDOWN);
@@ -400,7 +399,7 @@ public class DM300 extends Mob {
 
 		Ballistica trajectory = new Ballistica(pos, target.pos, Ballistica.STOP_TARGET);
 
-		int gasMulti = Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL) ? 2 : 1;
+		int gasMulti = Dungeon.badderBosses() ? 2 : 1;
 		if (Dungeon.mode == Dungeon.GameMode.DIFFICULT)
 			gasMulti = 1;
 
@@ -522,13 +521,13 @@ public class DM300 extends Mob {
 		if (dmgTaken > 0) {
 			LockedFloor lock = Dungeon.hero.buff(LockedFloor.class);
 			if (lock != null && !isImmune(src.getClass()) && !isInvulnerable(src.getClass())){
-				if (Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL))   lock.addTime(dmgTaken/2f);
+				if (Dungeon.badderBosses())   lock.addTime(dmgTaken/2f);
 				else                                                    lock.addTime(dmgTaken);
 			}
 		}
 
 		int threshold;
-		if (Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL)){
+		if (Dungeon.badderBosses()){
 			threshold = HT / 4 * (3 - pylonsActivated);
 		} else {
 			threshold = HT / 3 * (2 - pylonsActivated);
@@ -542,7 +541,7 @@ public class DM300 extends Mob {
 	}
 
 	public int totalPylonsToActivate(){
-		return Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL) ? 3 : 2;
+		return Dungeon.badderBosses() ? 3 : 2;
 	}
 
 	@Override
@@ -560,7 +559,7 @@ public class DM300 extends Mob {
 			((CavesBossLevel)Dungeon.level).activatePylon();
 		pylonsActivated++;
 
-		spend(Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL) ? 2f : 3f);
+		spend(Dungeon.badderBosses() ? 2f : 3f);
 		yell(Messages.get(this, "charging"));
 		sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "invulnerable"));
 		((DM300Sprite)sprite).updateChargeState(true);
@@ -678,7 +677,7 @@ public class DM300 extends Mob {
 				if (Dungeon.mode == Dungeon.GameMode.DIFFICULT){
 					new Bomb().explode(pos);
 				}
-				spend(Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL) ? 2f : 3f);
+				spend(Dungeon.badderBosses() ? 2f : 3f);
 
 				bestpos = pos;
 				for (int i : PathFinder.NEIGHBOURS8){
@@ -737,7 +736,7 @@ public class DM300 extends Mob {
 					ch.damage(Random.NormalIntRange(6, 12), this);
 //				}
 				if (ch.isAlive()) {
-					Buff.prolong(ch, Paralysis.class, Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL) ? 5 : 3);
+					Buff.prolong(ch, Paralysis.class, Dungeon.badderBosses() ? 5 : 3);
 				} else if (ch == Dungeon.hero){
 					Dungeon.fail( target );
 					GLog.n( Messages.get( GnollGeomancer.class, "rockfall_kill") );

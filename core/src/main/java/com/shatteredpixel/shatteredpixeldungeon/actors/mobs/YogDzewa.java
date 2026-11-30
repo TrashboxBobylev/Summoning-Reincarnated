@@ -26,7 +26,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
-import com.shatteredpixel.shatteredpixeldungeon.Conducts;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -86,7 +85,7 @@ public class YogDzewa extends Mob {
 		spriteClass = YogSprite.class;
 
 		HP = HT = 1000;
-		if (Dungeon.mode == Dungeon.GameMode.IMPOSSIBLE)
+		if (Dungeon.mode == Dungeon.GameMode.IMPOSSIBLE || Dungeon.mode == Dungeon.GameMode.LOL)
 			HP = HT = HT * 2;
 
 		EXP = 50;
@@ -147,7 +146,7 @@ public class YogDzewa extends Mob {
 
 	private ArrayList<Class> regularSummons = new ArrayList<>();
 	{
-		if (Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL)){
+		if (Dungeon.badderBosses()){
 			for (int i = 0; i < 6; i++){
 				if (i >= 4){
                     if (Random.Int(2) == 0)
@@ -287,7 +286,7 @@ public class YogDzewa extends Mob {
 
 						if (hit(this, ch, true)) {
 							int laserDmg = 0;
-							if (Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL)) {
+							if (Dungeon.badderBosses()) {
 								laserDmg = Random.NormalIntRange(30, 50);
 							} else {
 								laserDmg = Random.NormalIntRange(20, 30);
@@ -532,7 +531,7 @@ public class YogDzewa extends Mob {
 
 			addFist((YogFist)Reflection.newInstance(fistSummons.remove(0)));
 
-			if (Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL)){
+			if (Dungeon.badderBosses()){
 				addFist((YogFist)Reflection.newInstance(challengeSummons.remove(0)));
 			}
 
@@ -573,7 +572,7 @@ public class YogDzewa extends Mob {
 
 		LockedFloor lock = Dungeon.hero.buff(LockedFloor.class);
 		if (lock != null && !isImmune(src.getClass()) && !isInvulnerable(src.getClass())){
-			if (Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL))   lock.addTime(dmgTaken/3f);
+			if (Dungeon.badderBosses())   lock.addTime(dmgTaken/3f);
 			else                                                    lock.addTime(dmgTaken/2f);
 		}
 
@@ -591,7 +590,7 @@ public class YogDzewa extends Mob {
 
 		int targetPos = Dungeon.level.exit() + Dungeon.level.width();
 
-		if (!Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL)
+		if (!Dungeon.badderBosses()
 				&& (Actor.findChar(targetPos) == null || Actor.findChar(targetPos) instanceof Sheep)){
 			fist.pos = targetPos;
 		} else if (Actor.findChar(targetPos-1) == null || Actor.findChar(targetPos-1) instanceof Sheep){
@@ -616,7 +615,7 @@ public class YogDzewa extends Mob {
 		if (phase > 1 && isAlive()){
 			viewDistance = Math.max(4 - (phase-1), 1);
 		}
-		if (Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL)) {
+		if (Dungeon.badderBosses()) {
 			viewDistance = Math.min(viewDistance, 2);
 		}
 		level.viewDistance = viewDistance;
@@ -674,7 +673,7 @@ public class YogDzewa extends Mob {
 
 		GameScene.bossSlain();
 
-		if (Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL) && Statistics.spawnersAlive == 4){
+		if (Dungeon.badderBosses() && Statistics.spawnersAlive == 4){
 			Badges.validateBossChallengeCompleted();
 		} else {
 			Statistics.qualifiedForBossChallengeBadge = false;

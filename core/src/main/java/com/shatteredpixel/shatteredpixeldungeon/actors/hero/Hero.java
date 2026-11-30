@@ -2537,6 +2537,8 @@ public class Hero extends Char {
 	}
 
 	public static int getMaxLevel() {
+		if (Dungeon.mode == Dungeon.GameMode.LOL)
+			return 1_000_000;
 		return MAX_LEVEL;
 	}
 	

@@ -151,6 +151,7 @@ public enum Icons {
 	DIFFICULTY,
 	BLITZ,
 	YAPD,
+	REAL_GOLD,
 
 	//icons that appear in the about screen, variable spacing
 	LIBGDX,
@@ -499,6 +500,9 @@ public enum Icons {
 				break;
             case YAPD:
 				icon.frame( icon.texture.uvRectBySize( 144, 193, 18, 15 ) );
+				break;
+			case REAL_GOLD:
+				icon.frame( icon.texture.uvRectBySize( 48, 177, 15, 15 ) );
 				break;
 
 			case LIBGDX:

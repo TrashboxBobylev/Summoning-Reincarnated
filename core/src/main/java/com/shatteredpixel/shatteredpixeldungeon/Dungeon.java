@@ -321,7 +321,18 @@ public class Dungeon {
             public boolean isCheaty() {
                 return true;
             }
-        },
+
+			@Override
+			public GameMode child() {
+				return LOL;
+			}
+		},
+		LOL("lol", Icons.REAL_GOLD, 0.66f){
+			@Override
+			public Badges.Badge unlock() {
+				return Badges.Badge.LOL_UNLOCKED;
+			}
+		},
 		ABYSS_START("abyss_start", Icons.ABYSS_START, 2.0f){
             @Override
             public boolean noQuests() {
@@ -902,6 +913,10 @@ public class Dungeon {
         //chance is floors left / scrolls left
         return Random.Int(Dungeon.chapterSize() - floorThisSet) < asLeftThisSet;
     }
+
+	public static boolean badderBosses(){
+		return Dungeon.isChallenged(Conducts.Conduct.NINE_CHAL) || Dungeon.mode == GameMode.LOL;
+	}
 
 	private static final String INIT_VER	= "init_ver";
 	public  static final String VERSION		= "version";

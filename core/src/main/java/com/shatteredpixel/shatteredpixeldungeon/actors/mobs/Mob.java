@@ -192,6 +192,8 @@ public abstract class Mob extends Char {
 			HP = Math.round(HT * percent);
 			if (Dungeon.mode == Dungeon.GameMode.BLITZ)
 				EXP *= 1.5f;
+			if (Dungeon.mode == Dungeon.GameMode.LOL)
+				maxLvl = 1_000_000;
 			firstAdded = false;
 		}
 	}

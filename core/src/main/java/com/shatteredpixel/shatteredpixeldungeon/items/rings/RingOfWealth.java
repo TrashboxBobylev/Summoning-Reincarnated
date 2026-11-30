@@ -110,6 +110,20 @@ public class RingOfWealth extends Ring {
 	public static float dropChanceMultiplier( Char target ){
 		return (float)Math.pow(1.20, getBuffedBonus(target, Wealth.class));
 	}
+
+	private static int normalDropRate(){
+		int maxDrop = 20;
+		if (Dungeon.mode == Dungeon.GameMode.LOL)
+			maxDrop = Math.max(5, maxDrop - Dungeon.hero.lvl / 3 * 4);
+		return Random.NormalIntRange(0, maxDrop);
+	}
+
+	private static int equipDropRate(){
+		int drop = 0;
+		if (Dungeon.mode == Dungeon.GameMode.LOL)
+			drop = Math.min(5, Dungeon.hero.lvl / 4);
+		return Random.NormalIntRange(5 - drop, 10 - drop);
+	}
 	
 	public static ArrayList<Item> tryForBonusDrop(Char target, int tries ){
 		int bonus = getBuffedBonus(target, Wealth.class);
@@ -119,13 +133,13 @@ public class RingOfWealth extends Ring {
 		CounterBuff triesToDrop = target.buff(TriesToDropTracker.class);
 		if (triesToDrop == null){
 			triesToDrop = Buff.affect(target, TriesToDropTracker.class);
-			triesToDrop.countUp( Random.NormalIntRange(0, 20) );
+			triesToDrop.countUp( normalDropRate() );
 		}
 
 		CounterBuff dropsToEquip = target.buff(DropsToEquipTracker.class);
 		if (dropsToEquip == null){
 			dropsToEquip = Buff.affect(target, DropsToEquipTracker.class);
-			dropsToEquip.countUp( Random.NormalIntRange(5, 10) );
+			dropsToEquip.countUp( equipDropRate() );
 		}
 
 		//now handle reward logic
@@ -152,7 +166,7 @@ public class RingOfWealth extends Ring {
 					i = genEquipmentDrop(equipBonus - 1);
 				} while (Challenges.isItemBlocked(i));
 				drops.add(i);
-				dropsToEquip.countUp(Random.NormalIntRange(5, 10));
+				dropsToEquip.countUp(equipDropRate());
 			} else {
 				Item i;
 				do {
@@ -161,7 +175,7 @@ public class RingOfWealth extends Ring {
 				drops.add(i);
 				dropsToEquip.countDown(1);
 			}
-			triesToDrop.countUp( Random.NormalIntRange(0, 20) );
+			triesToDrop.countUp( normalDropRate() );
 		}
 		
 		return drops;

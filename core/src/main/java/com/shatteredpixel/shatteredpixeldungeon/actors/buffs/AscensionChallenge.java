@@ -122,7 +122,7 @@ public class AscensionChallenge extends Buff implements DamageSource {
 			return 0.5f;
 		}
 
-		if (Dungeon.hero == null || Dungeon.hero.buff(AscensionChallenge.class) == null){
+		if ((Dungeon.hero == null || Dungeon.hero.buff(AscensionChallenge.class) == null) && Dungeon.mode != Dungeon.GameMode.LOL){
 			return 1;
 		}
 
@@ -134,18 +134,26 @@ public class AscensionChallenge extends Buff implements DamageSource {
 			return 1f;
 		}
 
-		for (Class<?extends Mob> cls : modifiers.keySet()){
-			if (cls.isAssignableFrom(ch.getClass())){
-				return modifiers.get(cls);
-			} else {
-				Class<? extends Mob> variant = Dungeon.MobVariants.getBaseVariant((Class<? extends Mob>) ch.getClass());
-				if (variant != null && cls.isAssignableFrom(variant)){
-					return modifiers.get(cls);
+		float base = 1f;
+
+		if (!(Dungeon.hero == null || Dungeon.hero.buff(AscensionChallenge.class) == null)) {
+			for (Class<? extends Mob> cls : modifiers.keySet()) {
+				if (cls.isAssignableFrom(ch.getClass())) {
+					base = modifiers.get(cls);
+				} else {
+					Class<? extends Mob> variant = Dungeon.MobVariants.getBaseVariant((Class<? extends Mob>) ch.getClass());
+					if (variant != null && cls.isAssignableFrom(variant)) {
+						base = modifiers.get(cls);
+					}
 				}
 			}
 		}
 
-		return 1;
+		if (Dungeon.mode == Dungeon.GameMode.LOL && Dungeon.hero != null){
+            base *= Math.pow(1.037f, Dungeon.hero.lvl);
+		}
+
+		return base;
 	}
 
 	//distant mobs get constantly beckoned to the hero at 2+ stacks
