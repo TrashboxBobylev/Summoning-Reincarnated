@@ -487,7 +487,29 @@ public class WndBlacksmith extends Window {
 				ItemButton btnReward = new ItemButton(){
 					@Override
 					protected void onClick() {
-						GameScene.show(new RewardWindow(troll, hero, item()));
+						GameScene.show(new WndReward(item(), () -> {
+							Item item = item();
+							if (item instanceof Weapon && Blacksmith.Quest.smithEnchant != null){
+								((Weapon) item).enchant(Blacksmith.Quest.smithEnchant);
+							} else if (item instanceof Armor && Blacksmith.Quest.smithGlyph != null){
+								((Armor) item).inscribe(Blacksmith.Quest.smithGlyph);
+							}
+
+							item.identify(false);
+							Sample.INSTANCE.play(Assets.Sounds.EVOKE);
+							Item.evoke( Dungeon.hero );
+							if (item().doPickUp( Dungeon.hero )) {
+								GLog.i( Messages.capitalize(Messages.get(Dungeon.hero, "you_now_have", item.name())) );
+							} else {
+								Dungeon.level.drop( item, Dungeon.hero.pos ).sprite.drop();
+							}
+							WndSmith.this.hide();
+							Blacksmith.Quest.smithRewards = null;
+
+							if (!Blacksmith.Quest.rewardsAvailable()){
+								Notes.remove( Notes.Landmark.TROLL );
+							}
+						}));
 					}
 				};
 				btnReward.item( i );
@@ -506,55 +528,6 @@ public class WndBlacksmith extends Window {
 		public void onBackPressed() {
 			//do nothing
 		}
-
-		private class RewardWindow extends WndInfoItem {
-
-			public RewardWindow( Blacksmith troll, Hero hero, Item item ) {
-				super(item);
-
-				RedButton btnConfirm = new RedButton(Messages.get(WndSadGhost.class, "confirm")){
-					@Override
-					protected void onClick() {
-						RewardWindow.this.hide();
-
-						if (item instanceof Weapon && Blacksmith.Quest.smithEnchant != null){
-							((Weapon) item).enchant(Blacksmith.Quest.smithEnchant);
-						} else if (item instanceof Armor && Blacksmith.Quest.smithGlyph != null){
-							((Armor) item).inscribe(Blacksmith.Quest.smithGlyph);
-						}
-
-						item.identify(false);
-						Sample.INSTANCE.play(Assets.Sounds.EVOKE);
-						Item.evoke( Dungeon.hero );
-						if (item.doPickUp( Dungeon.hero )) {
-							GLog.i( Messages.capitalize(Messages.get(Dungeon.hero, "you_now_have", item.name())) );
-						} else {
-							Dungeon.level.drop( item, Dungeon.hero.pos ).sprite.drop();
-						}
-						WndSmith.this.hide();
-						Blacksmith.Quest.smithRewards = null;
-
-						if (!Blacksmith.Quest.rewardsAvailable()){
-							Notes.remove( Notes.Landmark.TROLL );
-						}
-					}
-				};
-				btnConfirm.setRect(0, height+2, width/2-1, 16);
-				add(btnConfirm);
-
-				RedButton btnCancel = new RedButton(Messages.get(WndSadGhost.class, "cancel")){
-					@Override
-					protected void onClick() {
-						RewardWindow.this.hide();
-					}
-				};
-				btnCancel.setRect(btnConfirm.right()+2, height+2, btnConfirm.width(), 16);
-				add(btnCancel);
-
-				resize(width, (int)btnCancel.bottom());
-			}
-		}
-
 	}
 
 }

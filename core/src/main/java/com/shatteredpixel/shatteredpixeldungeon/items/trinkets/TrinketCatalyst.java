@@ -42,13 +42,11 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ItemButton;
-import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.IconTitle;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndSadGhost;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndReward;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 
@@ -195,7 +193,42 @@ public class TrinketCatalyst extends Item {
 				ItemButton btnReward = new ItemButton() {
 					@Override
 					protected void onClick() {
-						ShatteredPixelDungeon.scene().addToFront(new RewardWindow(item()));
+						ShatteredPixelDungeon.scene().addToFront(new WndReward(item(), () -> {
+							WndTrinket.this.hide();
+
+							Item result = item();
+							if (result instanceof RandomTrinket){
+								result = Generator.random(Generator.Category.TRINKET);
+							}
+
+							TrinketCatalyst cata = Dungeon.hero.belongings.getItem(TrinketCatalyst.class);
+
+							if (cata != null) {
+								cata.detach(Dungeon.hero.belongings.backpack);
+								Catalog.countUse(cata.getClass());
+								result.identify();
+								if (ShatteredPixelDungeon.scene() instanceof AlchemyScene) {
+									((AlchemyScene) ShatteredPixelDungeon.scene()).craftItem(null, result);
+								} else {
+									Sample.INSTANCE.play( Assets.Sounds.PUFF );
+
+									if (result.doPickUp(Dungeon.hero)){
+										GLog.p( Messages.capitalize(Messages.get(Hero.class, "you_now_have", item().name())) );
+									} else {
+										Dungeon.level.drop(result, Dungeon.hero.pos);
+									}
+
+									Statistics.itemsCrafted++;
+									Badges.validateItemsCrafted();
+
+									try {
+										Dungeon.saveAll();
+									} catch (IOException e) {
+										ShatteredPixelDungeon.reportException(e);
+									}
+								}
+							}
+						}));
 					}
 				};
 				btnReward.item(cata.rolledTrinkets.get(i));
@@ -210,67 +243,6 @@ public class TrinketCatalyst extends Item {
 		@Override
 		public void onBackPressed() {
 			//do nothing
-		}
-
-		private class RewardWindow extends WndInfoItem {
-
-			public RewardWindow( Item item ) {
-				super(item);
-
-				RedButton btnConfirm = new RedButton(Messages.get(WndSadGhost.class, "confirm")){
-					@Override
-					protected void onClick() {
-						RewardWindow.this.hide();
-						WndTrinket.this.hide();
-
-						Item result = item;
-						if (result instanceof RandomTrinket){
-							result = Generator.random(Generator.Category.TRINKET);
-						}
-
-						TrinketCatalyst cata = Dungeon.hero.belongings.getItem(TrinketCatalyst.class);
-
-						if (cata != null) {
-							cata.detach(Dungeon.hero.belongings.backpack);
-							Catalog.countUse(cata.getClass());
-							result.identify();
-							if (ShatteredPixelDungeon.scene() instanceof AlchemyScene) {
-								((AlchemyScene) ShatteredPixelDungeon.scene()).craftItem(null, result);
-							} else {
-								Sample.INSTANCE.play( Assets.Sounds.PUFF );
-
-								if (result.doPickUp(Dungeon.hero)){
-									GLog.p( Messages.capitalize(Messages.get(Hero.class, "you_now_have", item.name())) );
-								} else {
-									Dungeon.level.drop(result, Dungeon.hero.pos);
-								}
-
-								Statistics.itemsCrafted++;
-								Badges.validateItemsCrafted();
-
-								try {
-									Dungeon.saveAll();
-								} catch (IOException e) {
-									ShatteredPixelDungeon.reportException(e);
-								}
-							}
-						}
-					}
-				};
-				btnConfirm.setRect(0, height+2, width/2-1, 16);
-				add(btnConfirm);
-
-				RedButton btnCancel = new RedButton(Messages.get(WndSadGhost.class, "cancel")){
-					@Override
-					protected void onClick() {
-						hide();
-					}
-				};
-				btnCancel.setRect(btnConfirm.right()+2, height+2, btnConfirm.width(), 16);
-				add(btnCancel);
-
-				resize(width, (int)btnCancel.bottom());
-			}
 		}
 
 	}

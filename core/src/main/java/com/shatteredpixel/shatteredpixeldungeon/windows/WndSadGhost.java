@@ -38,7 +38,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.FetidRatSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.GnollTricksterSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.GreatCrabSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ItemButton;
-import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
@@ -89,7 +88,9 @@ public class WndSadGhost extends Window {
 		ItemButton btnWeapon = new ItemButton(){
 			@Override
 			protected void onClick() {
-				GameScene.show(new RewardWindow(item()));
+				GameScene.show(new WndReward(item(), () -> {
+					WndSadGhost.this.selectReward( item() );
+				}));
 			}
 		};
 		btnWeapon.item( Ghost.Quest.weapon );
@@ -99,7 +100,9 @@ public class WndSadGhost extends Window {
 		ItemButton btnArmor = new ItemButton(){
 			@Override
 			protected void onClick() {
-				GameScene.show(new RewardWindow(item()));
+				GameScene.show(new WndReward(item(), () -> {
+					WndSadGhost.this.selectReward( item() );
+				}));
 			}
 		};
 		btnArmor.item( Ghost.Quest.armor );
@@ -109,7 +112,9 @@ public class WndSadGhost extends Window {
 		ItemButton btnStaff = new ItemButton(){
 			@Override
 			protected void onClick() {
-				GameScene.show(new RewardWindow(item()));
+				GameScene.show(new WndReward(item(), () -> {
+					WndSadGhost.this.selectReward( item() );
+				}));
 			}
 		};
 		btnStaff.item( Ghost.Quest.staff );
@@ -145,34 +150,5 @@ public class WndSadGhost extends Window {
 		ghost.die( null );
 		
 		Ghost.Quest.complete();
-	}
-
-	private class RewardWindow extends WndInfoItem {
-
-		public RewardWindow( Item item ) {
-			super(item);
-
-			RedButton btnConfirm = new RedButton(Messages.get(WndSadGhost.class, "confirm")){
-				@Override
-				protected void onClick() {
-					RewardWindow.this.hide();
-
-					WndSadGhost.this.selectReward( item );
-				}
-			};
-			btnConfirm.setRect(0, height+2, width/2-1, 16);
-			add(btnConfirm);
-
-			RedButton btnCancel = new RedButton(Messages.get(WndSadGhost.class, "cancel")){
-				@Override
-				protected void onClick() {
-					RewardWindow.this.hide();
-				}
-			};
-			btnCancel.setRect(btnConfirm.right()+2, height+2, btnConfirm.width(), 16);
-			add(btnCancel);
-
-			resize(width, (int)btnCancel.bottom());
-		}
 	}
 }

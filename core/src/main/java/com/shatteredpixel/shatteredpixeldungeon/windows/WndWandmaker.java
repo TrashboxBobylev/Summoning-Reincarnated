@@ -36,7 +36,6 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ItemButton;
-import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
@@ -82,7 +81,9 @@ public class WndWandmaker extends Window {
 			@Override
 			protected void onClick() {
 				if (Dungeon.hero.belongings.contains(questItem) && item() != null) {
-					GameScene.show(new RewardWindow(item()));
+					GameScene.show(new WndReward(item(), () -> {
+						selectReward(item);
+					}));
 				} else {
 					hide();
 				}
@@ -96,7 +97,9 @@ public class WndWandmaker extends Window {
 			@Override
 			protected void onClick() {
 				if (Dungeon.hero.belongings.contains(questItem) && item() != null) {
-					GameScene.show(new RewardWindow(item()));
+					GameScene.show(new WndReward(item(), () -> {
+						selectReward(item);
+					}));
 				} else {
 					hide();
 				}
@@ -133,35 +136,6 @@ public class WndWandmaker extends Window {
 		wandmaker.sprite.die();
 		
 		Wandmaker.Quest.complete();
-	}
-
-	private class RewardWindow extends WndInfoItem {
-
-		public RewardWindow( Item item ) {
-			super(item);
-
-			RedButton btnConfirm = new RedButton(Messages.get(WndSadGhost.class, "confirm")){
-				@Override
-				protected void onClick() {
-					RewardWindow.this.hide();
-
-					selectReward( item );
-				}
-			};
-			btnConfirm.setRect(0, height+2, width/2-1, 16);
-			add(btnConfirm);
-
-			RedButton btnCancel = new RedButton(Messages.get(WndSadGhost.class, "cancel")){
-				@Override
-				protected void onClick() {
-					hide();
-				}
-			};
-			btnCancel.setRect(btnConfirm.right()+2, height+2, btnConfirm.width(), 16);
-			add(btnCancel);
-
-			resize(width, (int)btnCancel.bottom());
-		}
 	}
 
 }
