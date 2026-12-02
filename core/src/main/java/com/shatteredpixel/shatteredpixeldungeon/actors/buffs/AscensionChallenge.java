@@ -149,7 +149,7 @@ public class AscensionChallenge extends Buff implements DamageSource {
 			}
 		}
 
-		if (Dungeon.mode == Dungeon.GameMode.LOL && Dungeon.hero != null){
+		if (Dungeon.mode == Dungeon.GameMode.LOL && Dungeon.hero != null && !Char.hasProp(ch, Char.Property.BOSS)){
             base *= Math.pow(1.037f, Dungeon.hero.lvl);
 		}
 
