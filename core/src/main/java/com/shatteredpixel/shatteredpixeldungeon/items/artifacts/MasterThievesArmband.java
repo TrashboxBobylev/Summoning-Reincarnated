@@ -161,7 +161,7 @@ public class MasterThievesArmband extends Artifact {
 
 							float lootChance = ((Mob) ch).lootChance() * lootMultiplier;
 
-							if (Dungeon.mode == Dungeon.GameMode.GAUNTLET){
+							if (Dungeon.mode == Dungeon.GameMode.GAUNTLET || Dungeon.mode == Dungeon.GameMode.HARD_GAUNTLET){
 								lootChance = 0;
 							} else if (Dungeon.hero.lvl > ((Mob) ch).maxLvl + 2) {
 								lootChance = 0;

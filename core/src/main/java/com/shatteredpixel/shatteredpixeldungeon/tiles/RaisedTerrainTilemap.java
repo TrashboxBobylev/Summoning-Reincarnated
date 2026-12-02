@@ -54,7 +54,7 @@ public class RaisedTerrainTilemap extends DungeonTilemap {
 		int region = (Dungeon.depth-1)/Dungeon.chapterSize();
 		if (Dungeon.branch == AbyssLevel.BRANCH) region = 5;
 		if (Dungeon.level instanceof AbyssChallengeLevel) region = 6;
-		if (Dungeon.mode == Dungeon.GameMode.GAUNTLET) region = 3;
+		if (Dungeon.mode == Dungeon.GameMode.GAUNTLET || Dungeon.mode == Dungeon.GameMode.HARD_GAUNTLET) region = 3;
 		int regionOffset = region*4;
 
 		if (tile == Terrain.HIGH_GRASS){

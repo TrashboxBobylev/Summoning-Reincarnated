@@ -84,7 +84,7 @@ public class MobSpawner extends Actor {
 
 	//returns a rotation of standard mobs, unshuffled.
 	private static ArrayList<Class<? extends Mob>> standardMobRotation( int depth ){
-		if (Dungeon.branch == AbyssLevel.BRANCH || (Dungeon.mode == Dungeon.GameMode.GAUNTLET && Dungeon.depth > Dungeon.chapterSize()*5+1)){
+		if (Dungeon.branch == AbyssLevel.BRANCH || ((Dungeon.mode == Dungeon.GameMode.GAUNTLET || Dungeon.mode == Dungeon.GameMode.HARD_GAUNTLET) && Dungeon.depth > Dungeon.chapterSize()*5+1)){
 			return new ArrayList<>(Arrays.asList(
 					SpectreRat.class, DarkestElf.class, GhostChicken.class, Phantom.class, BlinkingMan.class, Trappet.class
 			));
@@ -110,7 +110,7 @@ public class MobSpawner extends Actor {
 				return new ArrayList<>(Arrays.asList(Succubus.class, Eye.class, Scorpio.class));
 			}
 		}
-		if (Dungeon.mode == Dungeon.GameMode.SMALL){
+		if (Dungeon.mode == Dungeon.GameMode.SMALL || Dungeon.mode == Dungeon.GameMode.HARD_GAUNTLET){
 			switch(depth){
 
 				// Sewers

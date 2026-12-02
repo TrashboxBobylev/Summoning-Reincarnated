@@ -76,7 +76,7 @@ public class TerrainFeaturesTilemap extends DungeonTilemap {
 		stage = Math.min(stage, 4);
 		if (Dungeon.branch == AbyssLevel.BRANCH) stage = 6;
 		if (Dungeon.level instanceof AbyssChallengeLevel) stage = 7;
-		if (Dungeon.mode == Dungeon.GameMode.GAUNTLET) stage = 4;
+		if (Dungeon.mode == Dungeon.GameMode.GAUNTLET || Dungeon.mode == Dungeon.GameMode.HARD_GAUNTLET) stage = 4;
 		if (tile == Terrain.HIGH_GRASS){
 			if (DungeonTileSheet.getVisualWithAlts(DungeonTileSheet.RAISED_HIGH_GRASS, pos) == DungeonTileSheet.RAISED_HIGH_GRASS_ALT){
 				return 128 + 16*stage + 1;

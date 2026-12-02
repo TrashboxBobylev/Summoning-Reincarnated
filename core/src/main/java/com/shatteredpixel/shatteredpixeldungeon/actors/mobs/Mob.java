@@ -1178,7 +1178,7 @@ public abstract class Mob extends Char {
 			}
 		}
 
-		if (Dungeon.mode == Dungeon.GameMode.GAUNTLET) {
+		if (Dungeon.mode == Dungeon.GameMode.GAUNTLET || Dungeon.mode == Dungeon.GameMode.HARD_GAUNTLET) {
 			LockedFloor lock = Dungeon.hero.buff(LockedFloor.class);
 			if (lock != null && !isImmune(src.getClass()) && !isInvulnerable(src.getClass())) {
 				lock.addTime(dmg*(0.8f - 0.7f*(Dungeon.chapterNumber()/4f)));
@@ -1339,7 +1339,7 @@ public abstract class Mob extends Char {
 	}
 
     public void gauntletProcessing() {
-        if (Dungeon.mode == Dungeon.GameMode.GAUNTLET){
+        if (Dungeon.mode == Dungeon.GameMode.GAUNTLET || Dungeon.mode == Dungeon.GameMode.HARD_GAUNTLET){
             if (this instanceof Thief){
                 if (((Thief) this).item != null) {
                     Dungeon.level.drop( ((Thief) this).item, pos ).sprite.drop();
@@ -1357,15 +1357,17 @@ public abstract class Mob extends Char {
             if (!mobsAlive && Dungeon.level.locked){
                 Dungeon.level.drop(new WornKey(Dungeon.depth), Dungeon.hero.pos).sprite.drop();
 
-                int amountOfGold = 0;
-                Random.pushGenerator(Dungeon.seedCurDepth());
-				int money = 10;
-	            for (int i = 0; i < money; i++){
-                    amountOfGold += Random.IntRange(30 + Dungeon.scalingDepth() * 10, 60 + Dungeon.scalingDepth() * 20);
-                }
-                Random.popGenerator();
+				if (Dungeon.mode != Dungeon.GameMode.HARD_GAUNTLET) {
+					int amountOfGold = 0;
+					Random.pushGenerator(Dungeon.seedCurDepth());
+					int money = 10;
+					for (int i = 0; i < money; i++) {
+						amountOfGold += Random.IntRange(30 + Dungeon.scalingDepth() * 10, 60 + Dungeon.scalingDepth() * 20);
+					}
+					Random.popGenerator();
 
-                Dungeon.level.drop(new Gold().quantity(amountOfGold), Dungeon.hero.pos).sprite.drop();
+					Dungeon.level.drop(new Gold().quantity(amountOfGold), Dungeon.hero.pos).sprite.drop();
+				}
                 Dungeon.level.unseal();
             }
         }
@@ -1419,7 +1421,7 @@ public abstract class Mob extends Char {
 
 		MasterThievesArmband.StolenTracker stolen = buff(MasterThievesArmband.StolenTracker.class);
 		if (stolen == null || !stolen.itemWasStolen()) {
-			if (Random.Float() < lootChance() && Dungeon.mode != Dungeon.GameMode.GAUNTLET) {
+			if (Random.Float() < lootChance() && Dungeon.mode != Dungeon.GameMode.GAUNTLET && Dungeon.mode != Dungeon.GameMode.HARD_GAUNTLET) {
 				Item loot = createLoot();
 				if (loot != null) {
 					Dungeon.level.drop(Challenges.process(loot), pos).sprite.drop();

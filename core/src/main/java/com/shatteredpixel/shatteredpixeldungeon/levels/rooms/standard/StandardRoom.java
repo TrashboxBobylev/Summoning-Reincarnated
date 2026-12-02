@@ -210,7 +210,7 @@ public abstract class StandardRoom extends Room {
     }
 	
 	public static StandardRoom createRoom(){
-		if (Dungeon.mode == Dungeon.GameMode.GAUNTLET){
+		if (Dungeon.mode == Dungeon.GameMode.GAUNTLET || Dungeon.mode == Dungeon.GameMode.HARD_GAUNTLET){
 			return Reflection.newInstance(EmptyRoom.class);
 		}
 		if (Dungeon.branch == AbyssLevel.BRANCH || Dungeon.mode == Dungeon.GameMode.CHAOS){

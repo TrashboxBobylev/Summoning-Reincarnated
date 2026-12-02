@@ -243,7 +243,7 @@ public class InterlevelScene extends PixelScene {
 					loadingCenter = Random.IntRange(140, 420); //completely random
 					break;
 			}
-		if (Dungeon.mode == Dungeon.GameMode.GAUNTLET){
+		if (Dungeon.mode == Dungeon.GameMode.GAUNTLET || Dungeon.mode == Dungeon.GameMode.HARD_GAUNTLET){
 			loadingAsset = Assets.Splashes.CITY;
 			switch (Random.Int(3)){
 				case 0: loadingCenter = 275; break; //focus on left bookcases

@@ -50,6 +50,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RattleSnake;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Spinner;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.minions.Crow;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.GauntletKing;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.MysteryMerchant;
@@ -77,6 +78,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.CityLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.DeadEndLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.HallsBossLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.HallsLevel;
+import com.shatteredpixel.shatteredpixeldungeon.levels.HarderArenaLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.LastLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.MiningLevel;
@@ -344,7 +346,23 @@ public class Dungeon {
             public boolean noQuests() {
                 return true;
             }
-        },
+
+			@Override
+			public GameMode child() {
+				return HARD_GAUNTLET;
+			}
+		},
+		HARD_GAUNTLET("gauntlet_hard", Icons.SACRIFICE_ALTAR, 1.5f){
+			@Override
+			public boolean noQuests() {
+				return true;
+			}
+
+			@Override
+			public Badges.Badge unlock() {
+				return Badges.Badge.HARD_GAUNTLET_UNLOCKED;
+			}
+		},
 		CHAOS("chaos", Icons.CHAOS, 1.5f),
         RANDOM_HERO("random_hero", Icons.RANDOM_HERO, 1.5f),
 		RANDOM_CONDUCT("random_conduct", Icons.RANDOM_CONDUCT, 1.5f),
@@ -519,6 +537,7 @@ public class Dungeon {
 		Blacksmith.Quest.reset();
 		Imp.Quest.reset();
         MysteryMerchant.Stats.reset();
+		GauntletKing.Tracker.reset();
 
 		hero = new Hero();
 		hero.live();
@@ -606,6 +625,9 @@ public class Dungeon {
 		}
 		if (mode == GameMode.GAUNTLET){
 			level = new ArenaLevel();
+		}
+		if (mode == GameMode.HARD_GAUNTLET){
+			level = new HarderArenaLevel();
 		}
 
 		//dead end levels get cleared, don't count as generated
@@ -708,7 +730,7 @@ public class Dungeon {
 
 	public static int chapterSize(){
 		int size = 5;
-		if (mode == GameMode.SMALL)
+		if (mode == GameMode.SMALL || mode == GameMode.HARD_GAUNTLET)
 			size -= 1;
 		else if (mode == GameMode.BIGGER || mode == GameMode.IMPOSSIBLE || mode == GameMode.GAUNTLET)
 			size += 1;
@@ -997,6 +1019,7 @@ public class Dungeon {
 			Blacksmith	.Quest.storeInBundle( quests );
 			Imp			.Quest.storeInBundle( quests );
             MysteryMerchant.Stats.storeInBundle( quests );
+			GauntletKing.Tracker.storeInBundle( quests );
 			bundle.put( QUESTS, quests );
 			
 			SpecialRoom.storeRoomsInBundle( bundle );
@@ -1126,12 +1149,14 @@ public class Dungeon {
 				Blacksmith.Quest.restoreFromBundle( quests );
 				Imp.Quest.restoreFromBundle( quests );
                 MysteryMerchant.Stats.restoreFromBundle( quests );
+				GauntletKing.Tracker.restoreFromBundle( quests );
 			} else {
 				Ghost.Quest.reset();
 				Wandmaker.Quest.reset();
 				Blacksmith.Quest.reset();
 				Imp.Quest.reset();
                 MysteryMerchant.Stats.reset();
+				GauntletKing.Tracker.reset();
 			}
 			
 			SpecialRoom.restoreRoomsFromBundle(bundle);
