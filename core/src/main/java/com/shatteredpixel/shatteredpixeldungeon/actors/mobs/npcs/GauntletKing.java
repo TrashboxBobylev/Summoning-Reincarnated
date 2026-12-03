@@ -294,17 +294,20 @@ public class GauntletKing extends NPC {
 
             Bundle node = bundle.getBundle( NODE );
 
-            intro = node.getBoolean( INTRO );
+            if (node != null) {
 
-            consumables.clear();
-            for (Bundlable item : node.getCollection(CONSUMABLES))
-                consumables.add((Item) item);
-            blockedConsumable = node.getInt(BLOCKED_CON);
+                intro = node.getBoolean(INTRO);
 
-            equippables.clear();
-            for (Bundlable item : node.getCollection(EQUIPPABLES))
-                equippables.add((Item) item);
-            blockedEquippable = node.getInt(BLOCKED_EQU);
+                consumables.clear();
+                for (Bundlable item : node.getCollection(CONSUMABLES))
+                    consumables.add((Item) item);
+                blockedConsumable = node.getInt(BLOCKED_CON);
+
+                equippables.clear();
+                for (Bundlable item : node.getCollection(EQUIPPABLES))
+                    equippables.add((Item) item);
+                blockedEquippable = node.getInt(BLOCKED_EQU);
+            }
         }
     }
 }
