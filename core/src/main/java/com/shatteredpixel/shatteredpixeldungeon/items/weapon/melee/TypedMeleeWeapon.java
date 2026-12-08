@@ -221,6 +221,9 @@ public abstract class TypedMeleeWeapon extends MeleeWeapon implements TypedItem 
     @Override
     public void restoreFromBundle(Bundle bundle) {
         super.restoreFromBundle(bundle);
-        type = bundle.getInt(TYPE);
+        if (bundle.contains(TYPE))
+            type = bundle.getInt(TYPE);
+        else
+            type = 1;
     }
 }
