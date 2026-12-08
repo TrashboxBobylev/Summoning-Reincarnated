@@ -40,7 +40,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.GoatClone;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.effects.WhiteWound;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
-import com.shatteredpixel.shatteredpixeldungeon.items.TypedItem;
 import com.shatteredpixel.shatteredpixeldungeon.items.magic.ManaSource;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Projecting;
@@ -49,11 +48,10 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.noosa.audio.Sample;
-import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
-public class ToyKnife extends MeleeWeapon implements TypedItem, ManaSource {
+public class ToyKnife extends TypedMeleeWeapon implements ManaSource {
 
     public boolean ranged;
 	
@@ -84,7 +82,7 @@ public class ToyKnife extends MeleeWeapon implements TypedItem, ManaSource {
 
     @Override
     public int level() {
-        int lvl = super.level() + (Dungeon.hero != null ? Dungeon.hero.ATU() : 1) - 1;
+        int lvl = (Dungeon.hero != null ? Dungeon.hero.ATU() : 1) - 1;
         if (Dungeon.hero != null && Dungeon.hero.buff(Ascension.AscendBuff.class) != null && Dungeon.hero.hasTalent(Talent.EGOISM)) {
             lvl += 2;
         }
@@ -100,16 +98,6 @@ public class ToyKnife extends MeleeWeapon implements TypedItem, ManaSource {
     @Override
     public int STRReq(int lvl) {
         return super.STRReq(0);
-    }
-
-    @Override
-    public boolean isUpgradable() {
-        return false;
-    }
-
-    @Override
-    public boolean canBeCurseInfused() {
-        return true;
     }
 
     public float damageMod(int rank){
@@ -276,18 +264,6 @@ public class ToyKnife extends MeleeWeapon implements TypedItem, ManaSource {
         return reachFactor;
     }
 
-    int type = 1;
-
-    @Override
-    public int type() {
-        return type;
-    }
-
-    @Override
-    public void type(int type) {
-        this.type = type;
-    }
-
     @Override
     public String getTypeMessage(int type){
         String rankMessage = generalRankMessage(type);
@@ -309,20 +285,6 @@ public class ToyKnife extends MeleeWeapon implements TypedItem, ManaSource {
         String statsInfo = super.statsInfo();
         statsInfo += reinforceCooldownDescription();
         return statsInfo;
-    }
-
-    private static final String TYPE = "rank";
-
-    @Override
-    public void storeInBundle(Bundle bundle) {
-        super.storeInBundle(bundle);
-        bundle.put(TYPE, type);
-    }
-
-    @Override
-    public void restoreFromBundle(Bundle bundle) {
-        super.restoreFromBundle(bundle);
-        type = bundle.getInt(TYPE);
     }
 
     public static class SoulGain extends FlavourBuff{
