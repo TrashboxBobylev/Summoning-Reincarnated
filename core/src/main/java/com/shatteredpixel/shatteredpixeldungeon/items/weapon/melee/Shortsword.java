@@ -31,7 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.utils.GameMath;
 
-public class Shortsword extends MeleeWeapon {
+public class Shortsword extends TypedMeleeWeapon {
 
 	{
 		image = ItemSpriteSheet.SHORTSWORD;
@@ -51,29 +51,115 @@ public class Shortsword extends MeleeWeapon {
 	}
 
 	@Override
+	public float min(float lvl, int type) {
+		switch (type){
+			case 1: return 2 + lvl;
+			case 2: return 3 + lvl;
+			case 3: return 4 + lvl;
+		}
+		return 0;
+	}
+
+	public float max(float lvl, int type) {
+		switch (type){
+			case 1: return 15 + lvl*(4);
+			case 2: return 13 + lvl*(3);
+			case 3: return 15 + lvl*(3);
+		}
+		return 0;
+	}
+
+	@Override
+	public int reachFactor(Char owner) {
+		int reachFactor = super.reachFactor(owner);
+		if (type == 2)
+			reachFactor += 1;
+		return reachFactor;
+	}
+
+	public int STRTypedReq(int type) {
+		switch (type){
+			case 1: return 12;
+			case 2: return 14;
+			case 3: return 16;
+		}
+		return 0;
+	}
+
+	public float delayMod(int rank){
+		switch (rank){
+			case 1: return 1.0f;
+			case 2: return 1.0f;
+			case 3: return 0.25f;
+		}
+		return 1f;
+	}
+
+	public float accuracyMod(int rank){
+		switch (rank){
+			case 1: return 1.0f;
+			case 2: return 0.9f;
+			case 3: return 0.8f;
+		}
+		return 1f;
+	}
+
+	@Override
 	public String targetingPrompt() {
 		return Messages.get(this, "prompt");
 	}
 
 	@Override
     public void duelistAbility(Hero hero, Integer target) {
-		//+(4+lvl) damage, roughly +50% base dmg, +50% scaling
-		int dmgBoost = augment.damageFactor(4 + buffedLvl());
-		Sword.cleaveAbility(hero, target, 1, dmgBoost, this);
-	}
-
-	@Override
-	public String abilityInfo() {
-		int dmgBoost = levelKnown ? 4 + buffedLvl() : 4;
-		if (levelKnown){
-			return Messages.get(this, "ability_desc", GameMath.printAverage(augment.damageFactor(min()+dmgBoost), augment.damageFactor(max()+dmgBoost)));
-		} else {
-			return Messages.get(this, "typical_ability_desc", GameMath.printAverage(min(0)+dmgBoost, max(0)+dmgBoost));
+		if (type == 1) {
+			int dmgBoost = augment.damageFactor(4 + buffedLvl()*2);
+			Sword.cleaveAbility(hero, target, 1, dmgBoost, this);
+		} else if (type == 2){
+			int dmgBoost = augment.damageFactor(9 + Math.round(2f*buffedLvl()));
+			Spear.spikeAbility(hero, target, 1, dmgBoost, this);
+		} else if (type == 3){
+			int dmgBoost = augment.damageFactor(3 + buffedLvl());
+			Sai.comboStrikeAbility(hero, target, 0, dmgBoost, this);
 		}
 	}
 
-	public String upgradeAbilityStat(int level){
-		int dmgBoost = 4 + level;
-		return GameMath.printAverage(augment.damageFactor(min(level)+dmgBoost), augment.damageFactor(max(level)+dmgBoost));
+	@Override
+	public String abilityInfo(int type, float power) {
+		if (type == 1) {
+			float dmgBoost = levelKnown ? 4 + power*2f : 4;
+			if (levelKnown) {
+				return Messages.get(this, "ability_desc" + type, GameMath.printAverage((int) augment.damageFactor(min(power, type) + dmgBoost), (int) augment.damageFactor(max(power, type) + dmgBoost)));
+			} else {
+				return Messages.get(this, "typical_ability_desc" + type, GameMath.printAverage((int) (min(0, type) + dmgBoost), (int) (max(0, type) + dmgBoost)));
+			}
+		} else if (type == 2){
+			float dmgBoost = levelKnown ? 9 + 2f*power : 9;
+			if (levelKnown){
+				return Messages.get(this, "ability_desc" + type, GameMath.printAverage((int) augment.damageFactor(min(power, type)+dmgBoost), (int) augment.damageFactor(max(power, type)+dmgBoost)));
+			} else {
+				return Messages.get(this, "typical_ability_desc" + type, GameMath.printAverage((int) (min(0, type)+dmgBoost), (int) (max(0, type)+dmgBoost)));
+			}
+		} else if (type == 3){
+			float dmgBoost = levelKnown ? 3 + power : 3;
+			if (levelKnown){
+				return Messages.get(this, "ability_desc" + type, augment.damageFactor(dmgBoost));
+			} else {
+				return Messages.get(this, "typical_ability_desc" + type, augment.damageFactor(dmgBoost));
+			}
+		}
+		return super.abilityInfo();
+	}
+
+	public String upgradeAbilityStat(float level, int type){
+		if (type == 1) {
+			int dmgBoost = 4 + Math.round(2f*level);
+			return GameMath.printAverage((int) augment.damageFactor(min(level) + dmgBoost), (int) augment.damageFactor(max(level) + dmgBoost));
+		} else if (type == 2){
+			int dmgBoost = 9 + Math.round(2f*level);
+			return GameMath.printAverage((int) augment.damageFactor(min(level)+dmgBoost), (int) augment.damageFactor(max(level)+dmgBoost));
+		} else if (type == 3){
+			return String.valueOf(augment.damageFactor((int)(3 + level)));
+		}
+		return super.upgradeAbilityStat(level, type);
 	}
 }

@@ -181,7 +181,11 @@ public abstract class TypedMeleeWeapon extends MeleeWeapon implements TypedItem 
     }
 
     public String genericAbilityInfo(int type, float power) {
-        return Messages.get(this, "type_ability" + type, upgradeAbilityStat((int) power));
+        return Messages.get(this, "type_ability" + type, upgradeAbilityStat(power, type));
+    }
+
+    public String upgradeAbilityStat(float level, int type){
+        return null;
     }
 
     @Override
