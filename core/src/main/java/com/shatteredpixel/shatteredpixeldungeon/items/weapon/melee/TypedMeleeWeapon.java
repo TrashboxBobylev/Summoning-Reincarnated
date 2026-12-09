@@ -48,7 +48,11 @@ public abstract class TypedMeleeWeapon extends MeleeWeapon implements TypedItem 
     }
 
     public float powerLevel(){
-        float power = ((Dungeon.hero == null ? 0 : Dungeon.hero.STR()) - 10) / 1.5f;
+        return powerLevel(type());
+    }
+
+    public float powerLevel(int type){
+        float power = ((Dungeon.hero == null ? 0 : Dungeon.hero.STR()) - STRTypedReq(type)) / 1.5f;
         if (Dungeon.hero != null){
             if (Dungeon.hero.buff(Degrade.class) != null)
                 power -= 1.5f;
@@ -194,14 +198,14 @@ public abstract class TypedMeleeWeapon extends MeleeWeapon implements TypedItem 
         if (!Messages.get(this, "type" + type).startsWith("!!"))
             rankMessage += "\n\n" + Messages.get(this, "type" + type);
         if (Dungeon.hero != null && Dungeon.hero.perks.contains(HeroPerk.WEAPON_ABILITIES))
-            rankMessage += "\n\n" + Messages.get(this, "duelist_generic", genericAbilityInfo(type, powerLevel()));
+            rankMessage += "\n\n" + Messages.get(this, "duelist_generic", genericAbilityInfo(type, powerLevel(type)));
         return rankMessage;
     }
 
     protected String generalRankMessage(int type) {
         return Messages.get(this, "type_info",
                 STRTypedReq(type),
-                GameMath.printAverage(Math.round(min(powerLevel(), type)), Math.round(max(powerLevel(), type))),
+                GameMath.printAverage(Math.round(min(powerLevel(type), type)), Math.round(max(powerLevel(type), type))),
                 Messages.decimalFormat("#.##", 1.0f/delayMod(type)),
                 Messages.decimalFormat("#.##", accuracyMod(type)*100)
         );

@@ -153,10 +153,10 @@ public class Shortsword extends TypedMeleeWeapon {
 	public String upgradeAbilityStat(float level, int type){
 		if (type == 1) {
 			int dmgBoost = 4 + Math.round(2f*level);
-			return GameMath.printAverage((int) augment.damageFactor(min(level) + dmgBoost), (int) augment.damageFactor(max(level) + dmgBoost));
+			return GameMath.printAverage((int) augment.damageFactor(min(level, type) + dmgBoost), (int) augment.damageFactor(max(level, type) + dmgBoost));
 		} else if (type == 2){
 			int dmgBoost = 9 + Math.round(2f*level);
-			return GameMath.printAverage((int) augment.damageFactor(min(level)+dmgBoost), (int) augment.damageFactor(max(level)+dmgBoost));
+			return GameMath.printAverage((int) augment.damageFactor(min(level, type)+dmgBoost), (int) augment.damageFactor(max(level, type)+dmgBoost));
 		} else if (type == 3){
 			return String.valueOf(augment.damageFactor((int)(3 + level)));
 		}
