@@ -43,6 +43,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.magic.ManaSource;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Projecting;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.MeleeAbility;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -121,6 +122,11 @@ public class ToyKnife extends TypedMeleeWeapon implements ManaSource {
     @Override
     protected float baseDelay(Char owner) {
         return super.baseDelay(owner)*delayMod(type());
+    }
+
+    @Override
+    public MeleeAbility ability(int type) {
+        return null;
     }
 
     @Override

@@ -27,8 +27,10 @@ package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Degrade;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroPerk;
 import com.shatteredpixel.shatteredpixeldungeon.items.TypedItem;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.MeleeAbility;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.GameMath;
@@ -175,21 +177,38 @@ public abstract class TypedMeleeWeapon extends MeleeWeapon implements TypedItem 
         return super.accuracyFactor(owner, target)*accuracyMod(type());
     }
 
+    public MeleeAbility ability(){
+        return ability(type());
+    }
+
+    public abstract MeleeAbility ability(int type);
+
+    @Override
+    public String targetingPrompt() {
+        return Messages.get(this, "prompt");
+    }
+
+    @Override
+    public String actionName(String action, Hero hero) {
+        if (action.equals(AC_ABILITY)){
+            return Messages.upperCase(Messages.get(ability(), "name"));
+        } else {
+            return super.actionName(action, hero);
+        }
+    }
+
     @Override
     public String abilityInfo() {
         return abilityInfo(type(), powerLevel());
     }
 
     public String abilityInfo(int type, float power) {
-        return Messages.get(this, "ability_desc" + type);
+        return ability(type).description(power);
     }
 
-    public String genericAbilityInfo(int type, float power) {
-        return Messages.get(this, "type_ability" + type, upgradeAbilityStat(power, type));
-    }
-
-    public String upgradeAbilityStat(float level, int type){
-        return null;
+    @Override
+    protected int baseChargeUse(Hero hero, Char target) {
+        return ability().baseChargeUse(hero, target);
     }
 
     @Override
@@ -197,8 +216,10 @@ public abstract class TypedMeleeWeapon extends MeleeWeapon implements TypedItem 
         String rankMessage = generalRankMessage(type);
         if (!Messages.get(this, "type" + type).startsWith("!!"))
             rankMessage += "\n\n" + Messages.get(this, "type" + type);
-        if (Dungeon.hero != null && Dungeon.hero.perks.contains(HeroPerk.WEAPON_ABILITIES))
-            rankMessage += "\n\n" + Messages.get(this, "duelist_generic", genericAbilityInfo(type, powerLevel(type)));
+        if (Dungeon.hero != null && Dungeon.hero.perks.contains(HeroPerk.WEAPON_ABILITIES)) {
+            MeleeAbility ability = ability(type);
+            rankMessage += "\n\n" + Messages.get(this, "duelist_generic", Messages.capitalize(ability(type).name()), ability.genericInfo(powerLevel(type), type));
+        }
         return rankMessage;
     }
 
