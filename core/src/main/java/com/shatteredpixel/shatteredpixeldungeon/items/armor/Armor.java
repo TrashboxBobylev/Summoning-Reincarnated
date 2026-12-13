@@ -77,6 +77,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfArcana;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.ParchmentScrap;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.ShardOfOblivion;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.HolyDefense;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -539,6 +540,17 @@ public class Armor extends EquipableItem implements StrengthItem, AugmentedItem,
 				int blocking = ((Hero) defender).subClass == HeroSubClass.PALADIN ? 3 : 1;
 				damage -= Math.round(blocking * Glyph.genericProcChanceMultiplier(defender));
 
+			} else if (defender instanceof Hero && isEquipped((Hero) defender)
+					&& defender.buff(HolyDefense.ArmorBuff.class) != null){
+				if (glyph != null){
+					damage = glyph.proc( this, attacker, defender, damage );
+					EmeradicBattery.procArcaneEnergy(defender);
+				}
+				if (trinityGlyph != null){
+					damage = trinityGlyph.proc( this, attacker, defender, damage );
+				}
+				int blocking = defender.buff(HolyDefense.ArmorBuff.class).value;
+				damage -= Math.round(blocking * Glyph.genericProcChanceMultiplier(defender));
 			} else {
 				if (glyph != null) {
 					damage = glyph.proc(this, attacker, defender, damage);
@@ -591,8 +603,7 @@ public class Armor extends EquipableItem implements StrengthItem, AugmentedItem,
 	
 	@Override
 	public String name() {
-		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyWard.HolyArmBuff.class) != null
-			&& (Dungeon.hero.subClass != HeroSubClass.PALADIN || glyph == null)){
+		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyDefense.ArmorBuff.class) != null && glyph == null){
 				return Messages.get(HolyWard.class, "glyph_name", super.name());
 			} else {
 				return glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name( super.name() ) : super.name();
@@ -629,8 +640,7 @@ public class Armor extends EquipableItem implements StrengthItem, AugmentedItem,
 			case NONE:
 		}
 
-		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyWard.HolyArmBuff.class) != null
-				&& (Dungeon.hero.subClass != HeroSubClass.PALADIN || glyph == null)){
+		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyDefense.ArmorBuff.class) != null && glyph == null){
 			info += "\n\n" + Messages.capitalize(Messages.get(Armor.class, "inscribed", Messages.get(HolyWard.class, "glyph_name", Messages.get(Glyph.class, "glyph"))));
 			info += " " + Messages.get(HolyWard.class, "glyph_desc");
 		} else if (glyph != null  && (cursedKnown || !glyph.curse())) {
@@ -836,8 +846,7 @@ public class Armor extends EquipableItem implements StrengthItem, AugmentedItem,
 
 	@Override
 	public ItemSprite.Glowing glowing() {
-		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyWard.HolyArmBuff.class) != null
-				&& (Dungeon.hero.subClass != HeroSubClass.PALADIN || glyph == null)){
+		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyDefense.ArmorBuff.class) != null && glyph == null){
 			return HOLY;
 		} else {
 			return glyph != null && (cursedKnown || !glyph.curse()) ? glyph.glowing() : null;

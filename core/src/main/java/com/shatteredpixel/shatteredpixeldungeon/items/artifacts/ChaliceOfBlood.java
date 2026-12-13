@@ -49,6 +49,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.SummonElemental;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfLivingEarth;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.HolyDefense;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.damagesource.DamageProperty;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.damagesource.DamageSource;
@@ -215,6 +216,10 @@ public class ChaliceOfBlood extends Artifact implements DamageSource {
 
 		if (hero.buff(MagicImmune.class) != null && hero.buff(HolyWard.HolyArmBuff.class) != null){
 			damage -= hero.subClass == HeroSubClass.PALADIN ? 3 : 1;
+		}
+
+		if (hero.buff(MagicImmune.class) != null && hero.buff(HolyDefense.ArmorBuff.class) != null){
+			damage -= hero.buff(HolyDefense.ArmorBuff.class).value;
 		}
 
 		WandOfLivingEarth.RockArmor rockArmor = hero.buff(WandOfLivingEarth.RockArmor.class);

@@ -157,6 +157,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Grim;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Kinetic;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Shocking;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Vorpal;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Mace;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Sickle;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ToyKnife;
@@ -462,6 +463,10 @@ public abstract class Char extends Actor implements ManaSource, DamageSource {
 			if (hasProperty(DamageProperty.IGNORES_ARMOR)){
 				dr = 0;
 			}
+
+			//TODO: make this apply to statues and the ghost too
+			if ((hero.belongings.weapon() instanceof Mace && ((Mace)hero.belongings.weapon()).type() == 2))
+				dr /= 2;
 
 			//we use a float here briefly so that we don't have to constantly round while
 			// potentially applying various multiplier effects

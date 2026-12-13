@@ -188,6 +188,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Scimitar;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ToyKnife;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WornShortsword;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.ComboStrike;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.HolyDefense;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Document;
@@ -2024,6 +2025,10 @@ public class Hero extends Char {
 			}
 			if (buff(HolyWard.HolyArmBuff.class) != null){
 				int blocking = subClass == HeroSubClass.PALADIN ? 3 : 1;
+				damage -= Math.round(blocking * Armor.Glyph.genericProcChanceMultiplier(enemy));
+			}
+			if (buff(HolyDefense.ArmorBuff.class) != null){
+				int blocking = buff(HolyDefense.ArmorBuff.class).value;
 				damage -= Math.round(blocking * Armor.Glyph.genericProcChanceMultiplier(enemy));
 			}
 		}

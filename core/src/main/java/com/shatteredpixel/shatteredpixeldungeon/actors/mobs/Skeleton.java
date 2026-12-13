@@ -40,6 +40,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.SpellSprite;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfLivingEarth;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.HolyDefense;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Earthroot;
@@ -125,6 +126,10 @@ public class Skeleton extends Mob {
 						//doubled
 						damage -= Dungeon.hero.subClass == HeroSubClass.PALADIN ? 6 : 2;
 					}
+					if (buff(HolyDefense.ArmorBuff.class) != null){
+						damage -= buff(HolyDefense.ArmorBuff.class).value * 2;
+					}
+
 				}
 
 				//apply DR twice (with 2 rolls for more consistency)

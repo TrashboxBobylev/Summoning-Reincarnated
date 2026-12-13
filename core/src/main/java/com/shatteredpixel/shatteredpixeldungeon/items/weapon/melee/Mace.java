@@ -25,13 +25,17 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
-import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfMagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.HeavyBlow;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.HolyDefense;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.MeleeAbility;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.RecklessStrike;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
-import com.watabou.utils.GameMath;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Random;
 
-public class Mace extends MeleeWeapon {
+public class Mace extends TypedMeleeWeapon {
 
 	{
 		image = ItemSpriteSheet.MACE;
@@ -43,36 +47,62 @@ public class Mace extends MeleeWeapon {
 	}
 
 	@Override
-	public int max(int lvl) {
-		return  4*(tier+1) +    //16 base, down from 20
-				lvl*(tier+1);   //scaling unchanged
+	public float min(float lvl, int type) {
+		switch (type){
+			case 1: return 4 + lvl;
+			case 2: return 2 + lvl*2;
+			case 3: return 1 + lvl;
+		}
+		return 0;
+	}
+
+	public float max(float lvl, int type) {
+		switch (type){
+			case 1: return 16 + lvl*(5);
+			case 2: return 16 + lvl*(5);
+			case 3: return 8 + lvl*2.5f;
+		}
+		return 0;
+	}
+
+	public float accuracyMod(int rank){
+		switch (rank){
+			case 1: return 1.28f;
+			case 2: return 1.0f;
+			case 3: return 2.0f;
+		}
+		return 1f;
 	}
 
 	@Override
-	public String targetingPrompt() {
-		return Messages.get(this, "prompt");
+	public int damageRoll(Char owner) {
+		int damageRoll = super.damageRoll(owner);
+		if (type() == 2){
+			damageRoll += owner.drRoll()/3;
+		}
+		return damageRoll;
 	}
 
 	@Override
-    public void duelistAbility(Hero hero, Integer target) {
-		//+(5+1.5*lvl) damage, roughly +55% base dmg, +60% scaling
-		int dmgBoost = augment.damageFactor(5 + Math.round(1.5f*buffedLvl()));
-		HeavyBlow.executeAbility(hero, target, 1, dmgBoost, this);
+	public int proc(Char attacker, Char defender, int damage) {
+		if (type() == 3){
+			Sample.INSTANCE.play(Assets.Sounds.HIT_MAGIC, 1, Random.Float(0.87f, 1.15f));
+			int dmg = super.proc(attacker, defender, damage);
+			defender.damage(dmg, new WandOfMagicMissile());
+			return 0;
+		}
+		return super.proc(attacker, defender, damage);
 	}
 
 	@Override
-	public String abilityInfo() {
-		int dmgBoost = levelKnown ? 5 + Math.round(1.5f*buffedLvl()) : 5;
-		if (levelKnown){
-			return Messages.get(this, "ability_desc", GameMath.printAverage(augment.damageFactor(min()+dmgBoost), augment.damageFactor(max()+dmgBoost)));
-		} else {
-			return Messages.get(this, "typical_ability_desc", GameMath.printAverage(min(0)+dmgBoost, max(0)+dmgBoost));
+	public MeleeAbility ability(int type) {
+		switch (type){
+			case 1: default:
+				return new HeavyBlow(this, 5, 1.5f);
+			case 2:
+				return new RecklessStrike(this, 5, 1.5f);
+			case 3:
+				return new HolyDefense(this, 2, 0.75f);
 		}
 	}
-
-	public String upgradeAbilityStat(int level){
-		int dmgBoost = 5 + Math.round(1.5f*level);
-		return GameMath.printAverage(augment.damageFactor(min(level)+dmgBoost), augment.damageFactor(max(level)+dmgBoost));
-	}
-
 }
