@@ -29,7 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Spear;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.Spike;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.utils.GameMath;
@@ -63,7 +63,7 @@ public class Pike extends MeleeWeapon {
     public void duelistAbility(Hero hero, Integer target) {
         //+(9+2*lvl) damage, roughly +55% base damage, +55% scaling
         int dmgBoost = augment.damageFactor(9 + Math.round(2f*buffedLvl()));
-        Spear.spikeAbility(hero, target, 1, dmgBoost, this);
+        Spike.executeAbility(hero, target, 1, dmgBoost, this);
     }
 
     public String upgradeAbilityStat(int level){

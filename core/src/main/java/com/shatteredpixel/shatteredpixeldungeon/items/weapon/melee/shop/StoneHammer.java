@@ -30,8 +30,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Mace;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.HeavyBlow;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.noosa.Camera;
@@ -77,7 +77,7 @@ public class StoneHammer extends MeleeWeapon {
     public void duelistAbility(Hero hero, Integer target) {
         //+(10+1.5*lvl) damage, roughly +55% base dmg, +30% scaling
         int dmgBoost = augment.damageFactor(10 + Math.round(1.5f*buffedLvl()));
-        Mace.heavyBlowAbility(hero, target, 1, dmgBoost, this);
+        HeavyBlow.executeAbility(hero, target, 1, dmgBoost, this);
     }
 
     @Override

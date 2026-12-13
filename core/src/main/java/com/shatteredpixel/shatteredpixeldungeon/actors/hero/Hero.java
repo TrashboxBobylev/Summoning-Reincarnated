@@ -184,10 +184,10 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Quarterstaff;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RoundShield;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Sai;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Scimitar;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ToyKnife;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WornShortsword;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.ComboStrike;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Document;
@@ -696,7 +696,7 @@ public class Hero extends Char {
 		}
 
 		if (hit && perks.contains(HeroPerk.WEAPON_ABILITIES) && wasEnemy){
-			Buff.affect( this, Sai.ComboStrikeTracker.class).addHit(enemy);
+			Buff.affect( this, ComboStrike.ComboStrikeTracker.class).addHit(enemy);
 		}
 
 		return hit;
@@ -724,7 +724,7 @@ public class Hero extends Char {
 		}
 
 		if (hit && perks.contains(HeroPerk.WEAPON_ABILITIES) && wasEnemy){
-			Buff.affect( this, Sai.ComboStrikeTracker.class).addHit( attackTarget );
+			Buff.affect( this, ComboStrike.ComboStrikeTracker.class).addHit( attackTarget );
 		}
 
 		attackTarget = null;
@@ -3013,7 +3013,7 @@ public class Hero extends Char {
 		}
 
 		if (hit && perks.contains(HeroPerk.WEAPON_ABILITIES) && wasEnemy){
-			Buff.affect( this, Sai.ComboStrikeTracker.class).addHit( attackTarget );
+			Buff.affect( this, ComboStrike.ComboStrikeTracker.class).addHit( attackTarget );
 		}
 
         Hunger.adjustHunger(-2.5f*attackDelay());

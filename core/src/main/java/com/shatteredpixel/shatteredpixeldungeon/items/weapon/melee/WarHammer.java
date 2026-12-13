@@ -26,6 +26,7 @@ package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.HeavyBlow;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.utils.GameMath;
@@ -56,7 +57,7 @@ public class WarHammer extends MeleeWeapon {
     public void duelistAbility(Hero hero, Integer target) {
 		//+(6+1.5*lvl) damage, roughly +40% base dmg, +45% scaling
 		int dmgBoost = augment.damageFactor(6 + Math.round(1.5f*buffedLvl()));
-		Mace.heavyBlowAbility(hero, target, 1, dmgBoost, this);
+		HeavyBlow.executeAbility(hero, target, 1, dmgBoost, this);
 	}
 
 	public String upgradeAbilityStat(int level){

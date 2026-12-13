@@ -29,7 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Sai;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.ComboStrike;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
@@ -60,7 +60,7 @@ public class Jjango extends MeleeWeapon {
     public void duelistAbility(Hero hero, Integer target) {
         //+(4+1*lvl) damage, roughly +45% base damage, +45% scaling
         int dmgBoost = augment.damageFactor(3 + Math.round(1f*buffedLvl()));
-        Sai.comboStrikeAbility(hero, target, 0, dmgBoost, this);
+        ComboStrike.executeAbility(hero, target, 0, dmgBoost, this);
     }
 
     @Override

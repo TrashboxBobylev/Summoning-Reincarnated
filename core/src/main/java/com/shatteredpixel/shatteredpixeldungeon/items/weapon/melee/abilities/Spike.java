@@ -24,9 +24,22 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Spear;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.TypedMeleeWeapon;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.ui.AttackIndicator;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Callback;
 
 public class Spike extends MeleeAbility {
     public Spike(TypedMeleeWeapon weapon, float value, float valueScale) {
@@ -36,6 +49,52 @@ public class Spike extends MeleeAbility {
     @Override
     public void proc(Hero hero, Integer target) {
         int dmgBoost = (int) weapon.augment.damageFactor(value + weapon.powerLevel()*valueScale);
-        Spear.spikeAbility(hero, target, 1, dmgBoost, weapon);
+        executeAbility(hero, target, 1, dmgBoost, weapon);
+    }
+
+    public static void executeAbility(Hero hero, Integer target, float dmgMulti, int dmgBoost, MeleeWeapon wep){
+        if (target == null) {
+            return;
+        }
+
+        Char enemy = Actor.findChar(target);
+        if (enemy == null || enemy == hero || hero.isCharmedBy(enemy) || !Dungeon.level.heroFOV[target]) {
+            GLog.w(Messages.get(wep, "ability_no_target"));
+            return;
+        }
+
+        hero.belongings.abilityWeapon = wep;
+        if (!hero.canAttack(enemy) || Dungeon.level.adjacent(hero.pos, enemy.pos)){
+            GLog.w(Messages.get(wep, "ability_target_range"));
+            hero.belongings.abilityWeapon = null;
+            return;
+        }
+        hero.belongings.abilityWeapon = null;
+
+        hero.sprite.attack(enemy.pos, new Callback() {
+            @Override
+            public void call() {
+                wep.beforeAbilityUsed(hero, enemy);
+                AttackIndicator.target(enemy);
+                int oldPos = enemy.pos;
+                //do not push if enemy has moved, or another push is active (e.g. elastic)
+                if (hero.attack(enemy, dmgMulti, dmgBoost, Char.INFINITE_ACCURACY)) {
+                    if (enemy.isAlive() && enemy.pos == oldPos && !Pushing.pushingExistsForChar(enemy)){
+                        //trace a ballistica to our target (which will also extend past them
+                        Ballistica trajectory = new Ballistica(hero.pos, enemy.pos, Ballistica.STOP_TARGET);
+                        //trim it to just be the part that goes past them
+                        trajectory = new Ballistica(trajectory.collisionPos, trajectory.path.get(trajectory.path.size() - 1), Ballistica.PROJECTILE);
+                        //knock them back along that ballistica
+                        WandOfBlastWave.throwChar(enemy, trajectory, 1, true, false, hero);
+                    } else if (!enemy.isAlive()) {
+                        wep.onAbilityKill(hero, enemy);
+                    }
+                    Sample.INSTANCE.play(Assets.Sounds.HIT_STRONG);
+                }
+                Invisibility.dispel();
+                hero.spendAndNext(hero.attackDelay());
+                wep.afterAbilityUsed(hero);
+            }
+        });
     }
 }

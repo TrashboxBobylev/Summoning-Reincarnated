@@ -26,6 +26,7 @@ package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.ComboStrike;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
@@ -55,7 +56,7 @@ public class Gauntlet extends MeleeWeapon {
     public void duelistAbility(Hero hero, Integer target) {
 		//+(5+lvl) damage, roughly +50% base damage, +50% scaling
 		int dmgBoost = augment.damageFactor(5 + buffedLvl());
-		Sai.comboStrikeAbility(hero, target, 0, dmgBoost, this);
+		ComboStrike.executeAbility(hero, target, 0, dmgBoost, this);
 	}
 
 	@Override

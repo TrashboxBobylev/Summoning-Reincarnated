@@ -29,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroPerk;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.Cleave;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.utils.GameMath;
@@ -64,7 +65,7 @@ public class Dagger2 extends MeleeWeapon {
 
     @Override
     protected int baseChargeUse(Hero hero, Char target){
-        if (hero.buff(Sword.CleaveTracker.class) != null){
+        if (hero.buff(Cleave.CleaveTracker.class) != null){
             return 0;
         } else {
             return 1;
@@ -80,7 +81,7 @@ public class Dagger2 extends MeleeWeapon {
     public void duelistAbility(Hero hero, Integer target) {
         //+(8+lvl*2) damage
         int dmgBoost = augment.damageFactor(8 + buffedLvl()*2);
-        Sword.cleaveAbility(hero, target, 1, dmgBoost, this);
+        Cleave.cleaveAbility(hero, target, 1, dmgBoost, this);
     }
 
     @Override
