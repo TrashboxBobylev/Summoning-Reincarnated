@@ -218,7 +218,7 @@ public abstract class TypedMeleeWeapon extends MeleeWeapon implements TypedItem 
             rankMessage += "\n\n" + Messages.get(this, "type" + type);
         if (Dungeon.hero != null && Dungeon.hero.perks.contains(HeroPerk.WEAPON_ABILITIES)) {
             MeleeAbility ability = ability(type);
-            rankMessage += "\n\n" + Messages.get(this, "duelist_generic", Messages.capitalize(ability(type).name()), ability.genericInfo(powerLevel(type), type));
+            rankMessage += "\n\n" + Messages.get(this, "duelist_generic", Messages.titleCase(ability(type).name()), ability.genericInfo(powerLevel(type), type));
         }
         return rankMessage;
     }
