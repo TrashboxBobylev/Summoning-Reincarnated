@@ -234,7 +234,10 @@ public abstract class TypedMeleeWeapon extends MeleeWeapon implements TypedItem 
 
     @Override
     public String statsInfo() {
-        String statsInfo = super.statsInfo();
+        String statsInfo = Messages.get(this, "stats_desc" + type);
+        if (statsInfo.equals("") || statsInfo.startsWith("!!")) {
+            statsInfo = Messages.get(this, "stats_desc");
+        }
         statsInfo += reinforceCooldownDescription();
         return statsInfo;
     }
