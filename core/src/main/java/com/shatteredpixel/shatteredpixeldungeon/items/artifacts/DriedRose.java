@@ -65,6 +65,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfAnt
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfPsionicBlast;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Katana;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.levels.AbyssLevel;
@@ -832,7 +833,8 @@ public class DriedRose extends Artifact {
 		public float attackDelay() {
 			float delay = super.attackDelay();
 			if (weapon() != null){
-				delay *= weapon().delayFactor(this);
+				if (!(weapon() instanceof Katana && ((Katana) weapon()).type() == 2))
+					delay *= weapon().delayFactor(this);
 			}
 			if (rose != null){
 				if (rose.weapon2 != null)
@@ -869,6 +871,7 @@ public class DriedRose extends Artifact {
 		@Override
 		public void onAttackComplete() {
 			super.onAttackComplete();
+			Katana.performSlash(this, weapon(), enemy);
 			if (rose != null && rose.type() == 2 && rose.weapon2 != null)
 				weapon2 = !weapon2;
 		}

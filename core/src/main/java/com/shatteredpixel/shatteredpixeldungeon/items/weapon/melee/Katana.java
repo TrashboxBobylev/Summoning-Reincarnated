@@ -25,13 +25,24 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Wound;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.Lunge;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.MeleeAbility;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.SlashStorm;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.abilities.XSlash;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.ShadowCaster;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
-import com.watabou.utils.GameMath;
+import com.watabou.noosa.Group;
+import com.watabou.utils.Point;
+import com.watabou.utils.Random;
 
-public class Katana extends MeleeWeapon {
+import java.util.ArrayList;
+
+public class Katana extends TypedMeleeWeapon {
 
 	{
 		image = ItemSpriteSheet.KATANA;
@@ -42,41 +53,113 @@ public class Katana extends MeleeWeapon {
 	}
 
 	@Override
-	public int max(int lvl) {
-		return  4*(tier+1) +    //20 base, down from 25
-				lvl*(tier+1);   //scaling unchanged
+	public float min(float lvl, int type) {
+		switch (type){
+			case 1: return 4 + lvl;
+			case 2:
+				float dmg = 4 + lvl;
+				dmg *= 1f/(delayFactor(Dungeon.hero));
+				dmg /= augment.damageFactor(1f);
+				return dmg;
+			case 3: return 6 + lvl*2;
+		}
+		return 0;
 	}
+
+	public float max(float lvl, int type) {
+		switch (type){
+			case 1: return 20 + lvl*(5);
+			case 2:
+				float dmg = 18 + lvl*(5);
+				dmg *= 1f/(delayFactor(Dungeon.hero));
+				dmg /= augment.damageFactor(1f);
+				return dmg;
+			case 3: return 15 + lvl*(4);
+		}
+		return 0;
+	}
+
+	@Override
+	public float accuracyMod(int rank) {
+		switch (rank){
+			case 2:
+				float modifier = delayFactor(Dungeon.hero) - 1f;
+				if (modifier > 0){
+					modifier = Math.abs(modifier) * 1.5f;
+				} else {
+					modifier *= 2/3f;
+				}
+				return 1f + modifier;
+		}
+		return super.accuracyMod(rank);
+	}
+
+	@Override
+	public MeleeAbility ability(int type) {
+		switch (type){
+			case 1: default:
+				return new Lunge(this, 8f, 2f);
+			case 2:
+				return new XSlash(this, 4f, 2f);
+			case 3:
+				return new SlashStorm(this, 3f, 0.75f);
+		}
+    }
 
 	@Override
 	public int defenseFactor( Char owner ) {
-		return 3;	//3 extra defence
+		if (type() == 1)
+			return 3;	//3 extra defence
+		return super.defenseFactor(owner);
 	}
 
-	@Override
-	public String targetingPrompt() {
-		return Messages.get(this, "prompt");
-	}
+	public static void performSlash(Char owner, Weapon weapon, Char target){
+		if (!(weapon instanceof Katana && ((Katana) weapon).type() == 3)){
+			return;
+		}
 
-	@Override
-    public void duelistAbility(Hero hero, Integer target) {
-		//+(8+2*lvl) damage, roughly +67% damage
-		int dmgBoost = augment.damageFactor(8 + Math.round(2f*buffedLvl()));
-		Rapier.lungeAbility(hero, target, 1, dmgBoost, this);
-	}
+		ArrayList<Char> affected = new ArrayList<>();
+		boolean[] FOV = new boolean[Dungeon.level.length()];
+		Point c = Dungeon.level.cellToPoint(target == null ? owner.pos : target.pos);
+		ShadowCaster.castShadow(c.x, c.y, Dungeon.level.width(), FOV, Dungeon.level.losBlocking, 4);
 
-	@Override
-	public String abilityInfo() {
-		int dmgBoost = levelKnown ? 8 + Math.round(2f*buffedLvl()) : 8;
-		if (levelKnown){
-			return Messages.get(this, "ability_desc", GameMath.printAverage(augment.damageFactor(min()+dmgBoost), augment.damageFactor(max()+dmgBoost)));
-		} else {
-			return Messages.get(this, "typical_ability_desc", GameMath.printAverage(min(0)+dmgBoost, max(0)+dmgBoost));
+		for (int i = 0; i < FOV.length; i++) {
+			if (FOV[i]) {
+				Char ch = Actor.findChar(i);
+				if (ch != null && ch.alignment == Char.Alignment.ENEMY){
+					affected.add(ch);
+				}
+			}
+		}
+
+		if (affected.size() > 1 && target != null && target.isAlive()){
+			affected.remove(target);
+		}
+
+		Char theChosenOne = Random.element(affected);
+		if (theChosenOne != null) {
+			KatanaWound.hit(theChosenOne.pos, 45, 0xf2e153);
+			owner.attack(theChosenOne, 0.5f, 0f, 1);
 		}
 	}
 
-	public String upgradeAbilityStat(int level){
-		int dmgBoost = 8 + Math.round(2f*level);
-		return GameMath.printAverage(augment.damageFactor(min(level)+dmgBoost), augment.damageFactor(max(level)+dmgBoost));
-	}
+	public static class KatanaWound extends Wound {
+		int color;
 
+		@Override
+		public void update() {
+			super.update();
+
+			hardlight(color);
+		}
+
+		public static void hit(int pos, float angle, int color ) {
+			Group parent = Dungeon.hero.sprite.parent;
+			KatanaWound w = (KatanaWound)parent.recycle( KatanaWound.class );
+			parent.bringToFront( w );
+			w.reset( pos );
+			w.angle = angle;
+			w.color = color;
+		}
+	}
 }

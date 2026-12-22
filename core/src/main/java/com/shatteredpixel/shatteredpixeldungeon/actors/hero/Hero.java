@@ -180,6 +180,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Cleaver;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Crossbow;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Flail;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Katana;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Quarterstaff;
@@ -1114,6 +1115,8 @@ public class Hero extends Char {
 		float delay = 1f;
 
 		if (!RingOfForce.fightingUnarmed(this)) {
+			if (belongings.attackingWeapon() instanceof Katana && ((Katana) belongings.attackingWeapon()).type() == 2)
+				return delay;
 			
 			return delay * belongings.attackingWeapon().delayFactor( this );
 			
@@ -3009,6 +3012,8 @@ public class Hero extends Char {
 		} else {
 			hit = attack(attackTarget);
 		}
+
+		Katana.performSlash(this, (Weapon) belongings.attackingWeapon(), attackTarget);
 		
 		Invisibility.dispel();
 		spend( attackDelay() );

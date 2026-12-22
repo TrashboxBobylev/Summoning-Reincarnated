@@ -36,6 +36,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon.Enchantment;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Corrupting;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Grim;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Katana;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.damagesource.DamageSource;
@@ -117,6 +118,8 @@ public class Statue extends Mob {
 	
 	@Override
 	public float attackDelay() {
+		if (weapon() instanceof Katana && ((Katana) weapon()).type() == 2)
+			return super.attackDelay();
 		return super.attackDelay()*weapon.delayFactor( this );
 	}
 
@@ -170,7 +173,13 @@ public class Statue extends Mob {
 		}
 		return damage;
 	}
-	
+
+	@Override
+	public void onAttackComplete() {
+		super.onAttackComplete();
+		Katana.performSlash(this, weapon(), enemy);
+	}
+
 	@Override
 	public void beckon( int cell ) {
 		if (state != PASSIVE){
