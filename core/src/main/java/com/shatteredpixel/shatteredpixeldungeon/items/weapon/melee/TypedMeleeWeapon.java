@@ -177,6 +177,11 @@ public abstract class TypedMeleeWeapon extends MeleeWeapon implements TypedItem 
         return super.accuracyFactor(owner, target)*accuracyMod(type());
     }
 
+    @Override
+    public void duelistAbility(Hero hero, Integer target) {
+        ability().proc(hero, target);
+    }
+
     public MeleeAbility ability(){
         return ability(type());
     }
