@@ -231,7 +231,9 @@ public abstract class TypedMeleeWeapon extends MeleeWeapon implements TypedItem 
     protected String generalRankMessage(int type) {
         return Messages.get(this, "type_info",
                 STRTypedReq(type),
-                GameMath.printAverage(Math.round(min(powerLevel(type), type)), Math.round(max(powerLevel(type), type))),
+                GameMath.printAverage(
+                        Math.round(augment.damageFactor(min(powerLevel(type), type))),
+                        Math.round(augment.damageFactor(max(powerLevel(type), type)))),
                 Messages.decimalFormat("#.##", 1.0f/delayMod(type)),
                 Messages.decimalFormat("#.##", accuracyMod(type)*100)
         );
