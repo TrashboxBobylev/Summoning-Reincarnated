@@ -190,7 +190,9 @@ public abstract class TypedMeleeWeapon extends MeleeWeapon implements TypedItem 
 
     @Override
     public String targetingPrompt() {
-        return Messages.get(this, "prompt");
+        if (ability().needsTargeting())
+            return Messages.get(this, "prompt");
+        return null;
     }
 
     @Override

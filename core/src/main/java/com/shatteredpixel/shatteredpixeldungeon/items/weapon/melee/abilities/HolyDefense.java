@@ -43,6 +43,11 @@ public class HolyDefense extends MeleeAbility {
     }
 
     @Override
+    public boolean needsTargeting() {
+        return false;
+    }
+
+    @Override
     public void proc(Hero hero, Integer target) {
         weapon.beforeAbilityUsed(hero, null);
         Buff.prolong(hero, ArmorBuff.class, ArmorBuff.DURATION).value = (int) (value + valueScale* weapon.powerLevel());

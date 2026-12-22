@@ -36,6 +36,11 @@ public class SlashStorm extends MeleeAbility {
     }
 
     @Override
+    public boolean needsTargeting() {
+        return false;
+    }
+
+    @Override
     public void proc(Hero hero, Integer target) {
         weapon.beforeAbilityUsed(hero, null);
         for (int i = 0; i < (int)(value + weapon.powerLevel()*valueScale); i++)

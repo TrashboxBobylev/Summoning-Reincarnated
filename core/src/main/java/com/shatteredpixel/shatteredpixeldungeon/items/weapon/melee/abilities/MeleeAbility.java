@@ -47,6 +47,10 @@ public abstract class MeleeAbility {
         return 1;
     }
 
+    public boolean needsTargeting(){
+        return true;
+    }
+
     public abstract void proc(Hero hero, Integer target);
 
     public String name(){
