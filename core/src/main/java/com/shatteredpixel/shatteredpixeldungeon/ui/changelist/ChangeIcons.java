@@ -356,7 +356,17 @@ public enum ChangeIcons implements ChangeButton.ChangeIcon {
 	V40_CHANGES,
 	V40_COMBO_STRIKE,
 	V40_STONE_AGGRESSION,
-	V40_BARKSKIN
+	V40_BARKSKIN,
+
+	/***********************
+	 * Any change icons added after this point use Assets.Custom.CUSTOM_CHANGE_ICONS, instead of Assets.Interface.CHANGE_ICONS
+	 * This makes it easier for other devs to add new change icons without having to mess with
+	 * the base file, and manage changes to it from upstream.
+	 *
+	 * You can also use other image assets for changelog icons, instead of these dedicated ones.
+	 *
+	 * Note that the custom change icons file is assumed to be the same width as the base one, but can be any height
+	 ***********************/
 
 	;
 
@@ -384,9 +394,17 @@ public enum ChangeIcons implements ChangeButton.ChangeIcon {
 	}
 
 	public static Image get(ChangeButton.ChangeIcon type, String iconsPath ) {
-		Image icon = new Image( iconsPath );
-		int x = type.ordinal()%(128/type.w());
-		int y = type.ordinal()/(128/type.w());
+		int idx;
+		Image icon;
+		if (type.ordinal() <= V40_BARKSKIN.ordinal()){
+			icon = new Image(iconsPath);
+			idx = type.ordinal();
+		} else {
+			icon = new Image(Assets.Custom.CHANGE_ICONS_CUSTOM);
+			idx = type.ordinal() - V40_BARKSKIN.ordinal()-1;
+		}
+		int x = idx%(128/type.w());
+		int y = idx/(128/type.w());
 		icon.frame(16*x, 16*y, type.w(), type.h());
 		return icon;
 	}

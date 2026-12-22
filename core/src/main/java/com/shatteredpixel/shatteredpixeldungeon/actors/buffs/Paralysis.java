@@ -32,6 +32,8 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
+import java.util.HashSet;
+
 public class Paralysis extends FlavourBuff {
 
 	public static final float DURATION	= 10f;
@@ -62,6 +64,7 @@ public class Paralysis extends FlavourBuff {
 			if (Dungeon.level.heroFOV[target.pos]) {
 				target.sprite.showStatus(CharSprite.NEUTRAL, Messages.get(this, "out"));
 			}
+			resist.processJustResisted();
 			detach();
 		}
 	}
@@ -89,36 +92,60 @@ public class Paralysis extends FlavourBuff {
 		else if (target.paralysed <= 1) target.sprite.remove(CharSprite.State.PARALYSED);
 	}
 
-	public static class ParalysisResist extends Buff {
+	public static class ParalysisResist extends TargetActTriggerBuff {
 		
 		{
 			type = buffType.POSITIVE;
 		}
-		
+
+		@Override
+		public void onTargetAct() {
+			if (target.buff(Paralysis.class) == null) {
+				justResisted = false;
+			}
+		}
+
 		private int damage;
+		private boolean justResisted;
 		
 		@Override
 		public boolean act() {
-			if (target.buff(Paralysis.class) == null) {
+			if (!justResisted && target.buff(Paralysis.class) == null) {
 				damage -= Math.ceil(damage / 10f);
 				if (damage <= 0) detach();
 			}
 			spend(TICK);
 			return true;
 		}
-		
+
+		public void processJustResisted(){
+			justResisted = true;
+		}
+
+		@Override
+		public HashSet<Class> immunities() {
+			HashSet<Class> result = new HashSet<>();
+			if (justResisted) {
+				result.add(Paralysis.class);
+			}
+			return result;
+		}
+
 		private static final String DAMAGE = "damage";
+		private static final String JUST_RESISTED = "just_resisted";
 		
 		@Override
 		public void storeInBundle(Bundle bundle) {
 			super.storeInBundle(bundle);
 			bundle.put( DAMAGE, damage );
+			bundle.put( JUST_RESISTED, justResisted );
 		}
 		
 		@Override
 		public void restoreFromBundle(Bundle bundle) {
 			super.restoreFromBundle(bundle);
 			damage = bundle.getInt(DAMAGE);
+			justResisted = bundle.getBoolean(JUST_RESISTED);
 		}
 	}
 }

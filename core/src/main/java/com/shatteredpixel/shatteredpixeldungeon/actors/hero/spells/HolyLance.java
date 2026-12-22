@@ -81,7 +81,7 @@ public class HolyLance extends TargetedClericSpell implements DamageSource {
 
 	@Override
 	public float chargeUse(Hero hero) {
-		return 4;
+		return 3;
 	}
 
 	@Override

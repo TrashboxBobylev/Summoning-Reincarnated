@@ -1217,7 +1217,7 @@ public abstract class Wand extends Weapon implements ChargingItem, AttunementIte
 		public static final float BASE_CHARGE_DELAY = 40f;
 		private static final float NORMAL_SCALE_FACTOR = 1f;
 
-		private static final float CHARGE_BUFF_BONUS = 0.25f;
+		public static final float CHARGE_BUFF_BONUS = 0.25f;
 
 		float scalingFactor = NORMAL_SCALE_FACTOR;
 
@@ -1280,7 +1280,7 @@ public abstract class Wand extends Weapon implements ChargingItem, AttunementIte
         public float getTurnsToCharge(int type){
             float charge = BASE_CHARGE_DELAY * rechargeModifier(type) / scalingFactor;
             if (Regeneration.regenOn())
-                charge /= RingOfEnergy.wandChargeMultiplier(target);
+                charge /= RingOfEnergy.rechargeSpeedMultiplier(target);
             charge = Math.round(charge);
             return charge;
         }

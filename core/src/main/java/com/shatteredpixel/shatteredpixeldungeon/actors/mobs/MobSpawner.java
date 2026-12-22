@@ -36,6 +36,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.yapdvariants.WeakerR
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.yapdvariants.WeakerScorpio;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.yapdvariants.WeakerSpinner;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.yapdvariants.WeakerThief;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.duelist.Challenge;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.RatSkull;
 import com.shatteredpixel.shatteredpixeldungeon.levels.AbyssLevel;
 import com.watabou.utils.Random;
@@ -54,7 +55,8 @@ public class MobSpawner extends Actor {
 
 		if (Dungeon.level.mobCount() < Dungeon.level.mobLimit()) {
 
-			if (Dungeon.level.spawnMob(Dungeon.isChallenged(Conducts.Conduct.SHADOWS) ? 1 : 12)){
+			//must spawn a mob in at least a 12 tile path away, no spawn during duelist challenge either
+			if (Dungeon.hero.buff(Challenge.DuelParticipant.class) == null && Dungeon.level.spawnMob(Dungeon.isChallenged(Conducts.Conduct.SHADOWS) ? 1 : 12)){
 				spend(Dungeon.level.respawnCooldown());
 			} else {
 				//try again in 1 turn

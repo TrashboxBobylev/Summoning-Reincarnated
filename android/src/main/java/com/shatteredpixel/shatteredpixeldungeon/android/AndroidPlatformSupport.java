@@ -24,16 +24,25 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.android;
 
+import android.app.Activity;
+import android.content.ContentResolver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.UriPermission;
 import android.content.pm.ActivityInfo;
+import android.database.Cursor;
 import android.graphics.Rect;
 import android.net.ConnectivityManager;
+import android.net.Uri;
 import android.os.Build;
+import android.provider.DocumentsContract;
 import android.view.DisplayCutout;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowManager;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.backends.android.AndroidApplication;
+import com.badlogic.gdx.backends.android.AndroidEventListener;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.g2d.PixmapPacker;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
@@ -48,7 +57,10 @@ import dalvik.system.DexFile;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Enumeration;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.HashMap;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -232,6 +244,156 @@ public class AndroidPlatformSupport extends PlatformSupport {
 		return true; //always true on Android
 	}
 
+	@Override
+	//Note that this returns the URI string, not just the folder name!
+	public String getExternalDataFolder(String folderName) {
+		//accepts either a folder name or a full URI
+		String URIString = null;
+		if (folderName != null && folderName.startsWith("content://")){
+			URIString = folderName;
+		}
+
+		ContentResolver resolver = ((AndroidApplication)Gdx.app).getContentResolver();
+		List<UriPermission> Uris = resolver.getPersistedUriPermissions();
+
+		Uri folderURI = null;
+		for (UriPermission p : Uris){
+			if (p.isReadPermission() && p.isWritePermission()){
+				if (URIString != null){
+					if (URIString.equals(p.getUri().toString())){
+						folderURI = p.getUri();
+					}
+				} else if (folderName != null && !folderName.isEmpty()){
+					String name = p.getUri().getLastPathSegment();
+					name = name.substring(name.indexOf(':')+1);
+					if (name.equalsIgnoreCase(folderName)) {
+						folderURI = p.getUri();
+					}
+				} else {
+					folderURI = p.getUri();
+				}
+			}
+		}
+
+		if (folderURI != null){
+
+			//check if this folder we have permission for actually exists
+			Uri documentList = DocumentsContract.buildChildDocumentsUriUsingTree(folderURI, DocumentsContract.getTreeDocumentId(folderURI));
+			Cursor cursor = resolver.query(documentList, null, null, null, null);
+			//clear our URI permission if folder was deleted and try again
+			if (cursor == null){
+				resolver.releasePersistableUriPermission(folderURI, Intent.FLAG_GRANT_READ_URI_PERMISSION
+						| Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+				return getExternalDataFolder(folderName);
+			}
+
+			return folderURI.toString();
+		} else {
+			return null;
+		}
+	}
+
+	private static AndroidEventListener listener;
+	private static final int FOLDER_CODE = 1234;
+
+	@Override
+	public void createExternalDataFolder(String folderName, FolderCreationCallback callback) {
+		Intent intent;
+		intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+
+		//just a suggestion, only works if the folder already exists =S
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+			intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, folderName);
+		}
+
+		//handling the result of the intent
+		if (listener == null){
+			listener = new AndroidEventListener() {
+				@Override
+				public void onActivityResult(int requestCode, int resultCode, Intent data) {
+					if (requestCode == FOLDER_CODE){
+						if (resultCode == Activity.RESULT_OK && data != null){
+							Uri uri = data.getData();
+
+							//this lets us retain permissions until user changes the folder or app is uninstalled
+							((AndroidApplication)Gdx.app).getContentResolver().takePersistableUriPermission(uri,
+									(Intent.FLAG_GRANT_READ_URI_PERMISSION
+											| Intent.FLAG_GRANT_WRITE_URI_PERMISSION));
+
+							callback.call(uri.toString());
+
+						} else {
+							callback.call(null);
+						}
+					}
+				}
+			};
+			((AndroidApplication)Gdx.app).addAndroidEventListener(listener);
+		}
+
+		//we launch the activity flow here, which shows a folder creator/selector UI to the user.
+		((AndroidApplication)Gdx.app).startActivityForResult(intent, FOLDER_CODE);
+	}
+
+	private Uri getExternalDataFile(String foldername, String filename, boolean create) {
+		Uri folder = Uri.parse(getExternalDataFolder(foldername));
+		ContentResolver resolver = ((AndroidApplication)Gdx.app).getContentResolver();
+
+		try {
+
+			//if file already exists, return its Uri
+			Uri documentList = DocumentsContract.buildChildDocumentsUriUsingTree(folder, DocumentsContract.getTreeDocumentId(folder));
+			Cursor cursor = resolver.query(documentList, null, null, null, null);
+			if (cursor != null){
+				int displayIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DISPLAY_NAME);
+				int IDIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DOCUMENT_ID);
+				while (cursor.moveToNext()){
+					if (filename.equals(cursor.getString(displayIdx))){
+						return DocumentsContract.buildDocumentUriUsingTree(folder, cursor.getString(IDIdx));
+					}
+				}
+			}
+
+			if (!create){
+				return null;
+			}
+
+			//otherwise, create the file
+			folder = DocumentsContract.buildDocumentUriUsingTree(folder, DocumentsContract.getTreeDocumentId(folder));
+			Uri document = DocumentsContract.createDocument(resolver, folder, "application/octet-stream", filename);
+			return document;
+		} catch (Exception e) {
+			return null;
+		}
+
+	}
+
+	@Override
+	public InputStream readExternalDataFile(String folderName, String fileName) {
+		Uri file = getExternalDataFile(folderName, fileName, false);
+		if (file == null){
+			return null;
+		}
+		ContentResolver resolver = ((AndroidApplication)Gdx.app).getContentResolver();
+		try {
+			return resolver.openInputStream(file);
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
+	@Override
+	public OutputStream writeExternalDataFile(String folderName, String fileName) {
+		Uri file = getExternalDataFile(folderName, fileName, true);
+		ContentResolver resolver = ((AndroidApplication)Gdx.app).getContentResolver();
+		try {
+			//always overwrites, just calling this deletes file contents!
+			return resolver.openOutputStream(file, "wt");
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
 	/* FONT SUPPORT */
 	
 	//droid sans / roboto, or a custom pixel font, for use with Latin and Cyrillic languages
@@ -242,7 +404,9 @@ public class AndroidPlatformSupport extends PlatformSupport {
 	private static FreeTypeFontGenerator ZHFontGenerator;
 	//droid sans / noto sans, for use with Japanese
 	private static FreeTypeFontGenerator JPFontGenerator;
-	
+	//droid sans / noto sans, for use with Arabic
+	private static FreeTypeFontGenerator ARFontGenerator;
+
 	//special logic for handling korean android 6.0 font oddities
 	private static boolean koreanAndroid6OTF = false;
 	
@@ -328,11 +492,17 @@ public class AndroidPlatformSupport extends PlatformSupport {
 			if (JPFontGenerator == null) JPFontGenerator = fallbackGenerator;
 			
 		}
-		
+
+		//Arabic font generator
+		//The built-in Arabic font files don't include a bunch of English punctuation that we need.
+		//This only ends up being about 100kb, so we just bundle a custom mix here of NotoNaskhArabic and DroidSans
+		ARFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/arabic_plus_english.ttf"));
+
 		if (basicFontGenerator != null) fonts.put(basicFontGenerator, new HashMap<>());
 		if (KRFontGenerator != null) fonts.put(KRFontGenerator, new HashMap<>());
 		if (ZHFontGenerator != null) fonts.put(ZHFontGenerator, new HashMap<>());
 		if (JPFontGenerator != null) fonts.put(JPFontGenerator, new HashMap<>());
+		if (ARFontGenerator != null) fonts.put(ARFontGenerator, new HashMap<>());
 		
 		//would be nice to use RGBA4444 to save memory, but this causes problems on some gpus =S
 		packer = new PixmapPacker(pageSize, pageSize, Pixmap.Format.RGBA8888, 1, false);
@@ -341,6 +511,7 @@ public class AndroidPlatformSupport extends PlatformSupport {
 	private static Matcher KRMatcher = Pattern.compile("\\p{InHangul_Syllables}").matcher("");
 	private static Matcher ZHMatcher = Pattern.compile("\\p{InCJK_Unified_Ideographs}|\\p{InCJK_Symbols_and_Punctuation}|\\p{InHalfwidth_and_Fullwidth_Forms}").matcher("");
 	private static Matcher JPMatcher = Pattern.compile("\\p{InHiragana}|\\p{InKatakana}").matcher("");
+	private static Matcher ARMatcher = Pattern.compile("\\p{InArabic}|\\p{InARABIC_PRESENTATION_FORMS_B}").matcher("");
 
 	@Override
 	protected FreeTypeFontGenerator getGeneratorForString( String input ){
@@ -350,14 +521,21 @@ public class AndroidPlatformSupport extends PlatformSupport {
 			return ZHFontGenerator;
 		} else if (JPMatcher.reset(input).find()){
 			return JPFontGenerator;
+		} else if (ARMatcher.reset(input).find()){
+			return ARFontGenerator;
 		} else {
 			return basicFontGenerator;
 		}
 	}
 
-	//splits on newline (for layout), chinese/japanese (for font choice), and '_'/'**' (for highlighting)
+	//splits on:
+	// newline for layout
+	// chinese/japanese for font choice
+	// '('/')' for font choice and layout in Arabic
+	// '_'/'**' for highlighting
 	private Pattern regularsplitter = Pattern.compile(
 			"(?<=\n)|(?=\n)|(?<=_)|(?=_)|(?<=\\*\\*)|(?=\\*\\*)|" +
+					"(?<=\\))|(?=\\))|(?<=\\()|(?=\\()|"+
 					"(?<=\\p{InHiragana})|(?=\\p{InHiragana})|" +
 					"(?<=\\p{InKatakana})|(?=\\p{InKatakana})|" +
 					"(?<=\\p{InCJK_Unified_Ideographs})|(?=\\p{InCJK_Unified_Ideographs})|" +
@@ -367,6 +545,7 @@ public class AndroidPlatformSupport extends PlatformSupport {
 	//additionally splits on spaces, so that each word can be laid out individually
 	private Pattern regularsplitterMultiline = Pattern.compile(
 			"(?<= )|(?= )|(?<=\n)|(?=\n)|(?<=_)|(?=_)|(?<=\\*\\*)|(?=\\*\\*)|" +
+					"(?<=\\))|(?=\\))|(?<=\\()|(?=\\()|"+
 					"(?<=\\p{InHiragana})|(?=\\p{InHiragana})|" +
 					"(?<=\\p{InKatakana})|(?=\\p{InKatakana})|" +
 					"(?<=\\p{InCJK_Unified_Ideographs})|(?=\\p{InCJK_Unified_Ideographs})|" +
@@ -377,7 +556,7 @@ public class AndroidPlatformSupport extends PlatformSupport {
 	private Pattern android6KRSplitter = Pattern.compile(
 			"(?<= )|(?= )|(?<=\n)|(?=\n)|(?<=_)|(?=_)|(?<=\\*\\*)|(?=\\*\\*)|" +
 					"(?!\\p{InHangul_Syllables})|(?<!\\p{InHangul_Syllables})");
-	
+
 	@Override
 	public String[] splitforTextBlock(String text, boolean multiline) {
 		if (koreanAndroid6OTF && getGeneratorForString(text) == KRFontGenerator){

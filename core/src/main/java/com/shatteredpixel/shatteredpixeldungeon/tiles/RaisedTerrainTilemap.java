@@ -55,7 +55,7 @@ public class RaisedTerrainTilemap extends DungeonTilemap {
 		if (Dungeon.branch == AbyssLevel.BRANCH) region = 5;
 		if (Dungeon.level instanceof AbyssChallengeLevel) region = 6;
 		if (Dungeon.mode == Dungeon.GameMode.GAUNTLET || Dungeon.mode == Dungeon.GameMode.HARD_GAUNTLET) region = 3;
-		int regionOffset = region*4;
+		int regionOffset = region*8;
 
 		if (tile == Terrain.HIGH_GRASS){
 			if (DungeonTileSheet.getVisualWithAlts(DungeonTileSheet.RAISED_HIGH_GRASS, pos) == DungeonTileSheet.RAISED_HIGH_GRASS_ALT){
@@ -69,8 +69,15 @@ public class RaisedTerrainTilemap extends DungeonTilemap {
 			} else {
 				return regionOffset + 1;
 			}
+		} else if (DungeonTileSheet.doorTile(tile) && wall(pos-1) && wall(pos+1)) {
+			//FIXME This can cause layering issues with large chars, need a better solution here
+			//return regionOffset + 4;
 		}
 		
 		return -1;
+	}
+
+	private boolean wall(int cell) {
+		return DungeonTileSheet.wallStitcheable(map[cell]);
 	}
 }

@@ -57,6 +57,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.MobSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.noosa.Camera;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
@@ -106,6 +107,16 @@ public class PowerOfMany extends ArmorAbility {
 	}
 
 	@Override
+	public void use(ClassArmor armor, Hero hero) {
+		Char ally = getPoweredAlly();
+		//pan to ally if it isn't on screen
+		if (ally != null && !ally.sprite.isVisible()){
+			Camera.main.panFollow(ally.sprite, 5f);
+		}
+		super.use(armor, hero);
+	}
+
+	@Override
 	protected void activate(ClassArmor armor, Hero hero, Integer target) {
 
 		Char ally = getPoweredAlly();
@@ -131,6 +142,10 @@ public class PowerOfMany extends ArmorAbility {
 				return;
 			} else {
 				((LightAlly) ally).directTocell(target);
+			}
+			//pan back to the hero if we panned to the ally
+			if (Camera.main.followTarget() == ally.sprite) {
+				Camera.main.panFollow(Dungeon.hero.sprite, 5f);
 			}
 		} else if (allyExists) {
 			GLog.w( Messages.get(this, "ally_exists"));

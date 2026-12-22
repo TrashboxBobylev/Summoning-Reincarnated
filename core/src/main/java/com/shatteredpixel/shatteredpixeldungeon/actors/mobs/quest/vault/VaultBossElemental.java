@@ -155,7 +155,12 @@ public class VaultBossElemental extends Mob {
 	public void changeForm(){
 		ElementalForm newForm;
 		do {
-			newForm = ElementalForm.values()[Random.chances(formChances)];
+			int formIdx = Random.chances(formChances);
+			if (formIdx == -1){
+				formChances = new float[]{1, 1, 1};
+				formIdx = Random.chances(formChances);
+			}
+			newForm = ElementalForm.values()[formIdx];
 		} while (newForm == form);
 		formChances[newForm.ordinal()]--;
 		setElementalForm(newForm);
@@ -175,9 +180,6 @@ public class VaultBossElemental extends Mob {
 		((VaultBossElementalSprite)sprite).updateForm();
 		AttackIndicator.target(this);
 		Emitter e = sprite.emitter();
-		//centered a bit, but not totally
-		e.fillTarget = false;
-		e.pos(sprite, 4, 4, 24, 24);
 		if (form == ElementalForm.FIRE){
 			e.burst(FlameParticle.FACTORY, 50);
 			Sample.INSTANCE.play(Assets.Sounds.BURNING, 2f);
@@ -189,7 +191,7 @@ public class VaultBossElemental extends Mob {
 			}
 		} else if (form == ElementalForm.FROST){
 			e.burst(MagicMissile.MagicParticle.FACTORY, 50);
-			Sample.INSTANCE.play(Assets.Sounds.SHATTER, 2f);
+			Sample.INSTANCE.play(Assets.Sounds.GAS, 2f);
 
 			for (Buff b : buffs()){
 				if (b instanceof Burning){
@@ -224,12 +226,12 @@ public class VaultBossElemental extends Mob {
 	@Override
 	protected boolean act() {
 		//i.e. right after loading a save
-		if (enemy == null){
+		if (enemy == null || fieldOfView == null){
 			if (fieldOfView == null || fieldOfView.length != Dungeon.level.length()){
 				fieldOfView = new boolean[Dungeon.level.length()];
 				Dungeon.level.updateFieldOfView( this, fieldOfView );
 			}
-			chooseEnemy();
+			enemy = chooseEnemy();
 		}
 
 		if (spTargetCell != -1 && paralysed == 0 && enemy != null){
@@ -248,18 +250,21 @@ public class VaultBossElemental extends Mob {
 		envAttackCooldown--;
 		if (state == HUNTING && paralysed == 0  && enemy != null){
 			if (spAttackCooldown <= 0){
-				spend(GameMath.gate(attackDelay(), (int)Math.ceil(Dungeon.hero.cooldown()), 3*attackDelay()));
-				if (form == ElementalForm.FIRE){
-					setupFireBall(enemy);
-				} else if (form == ElementalForm.FROST){
-					setupFrostCone(enemy);
-				} else if (form == ElementalForm.SHOCK){
-					setupLightningBolt(enemy);
-				}
+				enemy = chooseEnemy(); //update enemy in case current one is invalid (e.g. killed an ally last turn)
+				if (enemy != null) {
+					spend(GameMath.gate(attackDelay(), (int)Math.ceil(Dungeon.hero.cooldown()), 3*attackDelay()));
+					if (form == ElementalForm.FIRE) {
+						setupFireBall(enemy);
+					} else if (form == ElementalForm.FROST) {
+						setupFrostCone(enemy);
+					} else if (form == ElementalForm.SHOCK) {
+						setupLightningBolt(enemy);
+					}
 
-				Dungeon.hero.interrupt();
-				lastEnemyPos = enemy.pos;
-				return true;
+					Dungeon.hero.interrupt();
+					lastEnemyPos = enemy.pos;
+					return true;
+				}
 			} else if (envAttackCooldown <= 0){
 				spend(TICK);
 				if (form == ElementalForm.FIRE){
@@ -463,7 +468,11 @@ public class VaultBossElemental extends Mob {
 
 		//damaged by these, but much less so than regular elementals
 		if (harmful){
-			damage( Random.NormalIntRange( 5, 10 ), (DamageSource) buff);
+			//sprite being null should only happen when we are loading and have this buff for some reason
+			// So just skip the damage in these cases
+			if (sprite != null) {
+				damage(Random.NormalIntRange(5, 10), (DamageSource) buff);
+			}
 			return false;
 		}
 

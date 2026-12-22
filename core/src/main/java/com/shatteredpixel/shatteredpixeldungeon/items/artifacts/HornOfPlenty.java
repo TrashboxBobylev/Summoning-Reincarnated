@@ -168,9 +168,10 @@ public class HornOfPlenty extends Artifact {
 			satietyPerCharge *= 2;
 		}
 
-		if (type() != 2)
+		if (type() != 2) {
 			Buff.affect(hero, Hunger.class).satisfy(satietyPerCharge * chargesToUse);
-		else {
+            Talent.onFoodEaten(hero, type() == 3 ? 2 : 1, this);
+        } else {
 			Buff.affect(hero, DamageBoost.class, chargesToUse*4+Food.TIME_TO_EAT);
 		}
 
@@ -203,9 +204,6 @@ public class HornOfPlenty extends Artifact {
 		} else {
 			hero.spend(Food.TIME_TO_EAT);
 		}
-
-		if (type() != 2)
-			Talent.onFoodEaten(hero, type() == 3 ? 2 : 1, this);
 
 		Badges.validateFoodEaten();
 
@@ -368,7 +366,7 @@ public class HornOfPlenty extends Artifact {
 				//to a max of 1.5x max hunger value per hero level
 				//This means that a standard ration will be recovered in ~5.333 hero levels
 				float chargeGain = Hunger.STARVING * levelPortion * (0.25f + (0.125f*buffedLvl()));
-				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
+				chargeGain *= rechargeSpeedMultiplier(target);
 				chargeGain *= rechargeModifier();
 				if (type() == 2){
 					PowerTracker tracker;

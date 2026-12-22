@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.Trinket;
@@ -31,6 +32,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndTitledMessage;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem;
@@ -44,6 +46,8 @@ public class ItemJournalButton extends IconButton {
 		super(Icons.JOURNAL.get());
 		this.item = item;
 		this.parentWnd = parentWnd;
+		width = 16;
+		height = 16;
 	}
 
 	@Override
@@ -76,7 +80,14 @@ public class ItemJournalButton extends IconButton {
 					note.assignID();
 				}
 
-				addNote(parentWnd, note, Messages.get(CustomNoteButton.class, "new_inv"),
+				String title;
+				if (Dungeon.hero != null && Dungeon.hero.belongings.contains(item)){
+					title = Messages.get(CustomNoteButton.class, "new_inv");
+				} else {
+					title = Messages.get(CustomNoteButton.class, "new_type");
+				}
+
+				addNote(parentWnd, note, title,
 						Messages.get(CustomNoteButton.class, "new_item_title", Messages.titleCase(item.name())));
 			}
 		} else {
@@ -104,6 +115,8 @@ public class ItemJournalButton extends IconButton {
 					hide();
 					if (parentWindow instanceof WndUseItem){
 						GameScene.show(new WndUseItem(((WndUseItem) parentWindow).owner, ((WndUseItem) parentWindow).item));
+					} else if (parentWindow instanceof WndInfoItem){
+						GameScene.show(new WndInfoItem(((WndInfoItem) parentWindow).item));
 					}
 				}
 			}

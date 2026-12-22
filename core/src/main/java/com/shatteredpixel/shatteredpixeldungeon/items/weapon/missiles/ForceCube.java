@@ -102,6 +102,18 @@ public class ForceCube extends MissileWeapon {
 	}
 
 	@Override
+	public int proc(Char attacker, Char defender, int damage) {
+        if (type() == 3){
+            damage += defender.drRoll();
+        }
+        //half damage to self and allies
+		if (attacker.alignment == defender.alignment){
+			damage /= 2;
+		}
+		return super.proc(attacker, defender, damage);
+	}
+
+	@Override
     public void onThrow(int cell) {
 		if ((Dungeon.level.pit[cell] && Actor.findChar(cell) == null)){
 			super.onThrow(cell);
@@ -193,12 +205,4 @@ public class ForceCube extends MissileWeapon {
         }
 		Sample.INSTANCE.play( Assets.Sounds.BLAST );
 	}
-
-    @Override
-    public int proc(Char attacker, Char defender, int damage) {
-        if (type() == 3){
-            damage += defender.drRoll();
-        }
-        return super.proc(attacker, defender, damage);
-    }
 }

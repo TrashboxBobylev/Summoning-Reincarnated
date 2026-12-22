@@ -453,4 +453,13 @@ public enum Bestiary {
 
 	}
 
+	public static void unload(){
+		for (Bestiary cat : values()) {
+			for (Class cls : cat.seen.keySet()){
+				cat.seen.put(cls, false);
+				cat.encounterCount.put(cls, 0);
+			}
+		}
+	}
+
 }

@@ -32,21 +32,33 @@ import com.watabou.noosa.TextureFilm;
 public class BuffIcon extends Image {
 
 	private static TextureFilm smallFilm;
+	private static TextureFilm smallCustFilm;
 	private static final int SML_SIZE = 7;
 
 	private static TextureFilm largeFilm;
+	private static TextureFilm largeCustFilm;
 	private static final int LRG_SIZE = 16;
 
 	private final boolean large;
 
 	public BuffIcon(Buff buff, boolean large){
-		super( large ? Assets.Interfaces.BUFFS_LARGE : Assets.Interfaces.BUFFS_SMALL );
+		super();
+		if (buff.icon() < BuffIndicator.CUSTOM_THRESHOLD){
+			texture(large ? Assets.Interfaces.BUFFS_LARGE : Assets.Interfaces.BUFFS_SMALL );
+		} else {
+			texture(large ? Assets.Custom.BUFFS_LARGE_CUSTOM : Assets.Custom.BUFFS_SMALL_CUSTOM );
+		}
 		this.large = large;
 		refresh(buff);
 	}
 
 	public BuffIcon(int icon, boolean large){
-		super( large ? Assets.Interfaces.BUFFS_LARGE : Assets.Interfaces.BUFFS_SMALL );
+		super();
+		if (icon < BuffIndicator.CUSTOM_THRESHOLD){
+			texture(large ? Assets.Interfaces.BUFFS_LARGE : Assets.Interfaces.BUFFS_SMALL );
+		} else {
+			texture(large ? Assets.Custom.BUFFS_LARGE_CUSTOM : Assets.Custom.BUFFS_SMALL_CUSTOM );
+		}
 		this.large = large;
 		refresh(icon);
 	}
@@ -58,11 +70,17 @@ public class BuffIcon extends Image {
 
 	public void refresh(int icon){
 		if (large){
-			if (largeFilm == null) largeFilm = new TextureFilm(texture, LRG_SIZE, LRG_SIZE);
-			frame(largeFilm.get(actualIconID(icon, 16)));
+			if (icon < BuffIndicator.CUSTOM_THRESHOLD){
+				if (largeFilm == null) largeFilm = new TextureFilm(texture, LRG_SIZE, LRG_SIZE);
+				frame(largeFilm.get(actualIconID(icon, 16)));
+			} else {
+				if (largeCustFilm == null) largeCustFilm = new TextureFilm(texture, LRG_SIZE, LRG_SIZE);
+				frame(largeCustFilm.get(icon-BuffIndicator.CUSTOM_THRESHOLD));
+			}
 		} else {
-			if (smallFilm == null ) smallFilm = new TextureFilm(texture, SML_SIZE, SML_SIZE);
-			frame(smallFilm.get(actualIconID(icon, 18)));
+			if (icon < BuffIndicator.CUSTOM_THRESHOLD){
+				if (smallFilm == null ) smallFilm = new TextureFilm(texture, SML_SIZE, SML_SIZE);
+				frame(smallFilm.get(actualIconID(icon, 18)));
 		}
 	}
 
@@ -71,6 +89,10 @@ public class BuffIcon extends Image {
 			return (icon / 100)-1 + (icon % 100) * filmWidth;
 		} else {
 			return icon;
+			} else {
+				if (smallCustFilm == null ) smallCustFilm = new TextureFilm(texture, SML_SIZE, SML_SIZE);
+				frame(smallCustFilm.get(icon-BuffIndicator.CUSTOM_THRESHOLD));
+			}
 		}
 	}
 

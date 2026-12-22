@@ -24,16 +24,25 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.TypedItem;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion;
+import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ItemSlot;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 
 public class WndInfoItem extends Window {
-	
+
+	public Item item;
+
 	private static final float GAP	= 2;
 
 	private static final int WIDTH_MIN = 120;
@@ -90,7 +99,9 @@ public class WndInfoItem extends Window {
 	}
 	
 	private void fillFields( Item item ) {
-		
+
+		this.item = item;
+
 		int color = TITLE_COLOR;
 		if (item instanceof TypedItem){
 			color = TypedItem.getTypeColor(((TypedItem) item).type(), item.isReinforced());
@@ -123,9 +134,16 @@ public class WndInfoItem extends Window {
 			info.maxWidth(width);
 		}
 
-		//leaves some space to add the journal button in WndUseItem. This is messy I know.
-		if (this instanceof WndUseItem){
-			title.setRect( 0, 0, width-16, 0 );
+		if (ShatteredPixelDungeon.scene() instanceof GameScene &&
+				(Dungeon.hero.belongings.contains(item)
+						|| (item instanceof Potion && !((Potion) item).isAnonymouse())
+						|| (item instanceof Scroll && !((Scroll) item).isAnonymouse())
+						|| (item instanceof Ring && !((Ring) item).isAnonymouse()))){
+			ItemJournalButton journalBtn = new ItemJournalButton(item, this);
+			journalBtn.setPos(width-journalBtn.width(), 0);
+			add(journalBtn);
+
+			title.setRect( 0, 0, width-journalBtn.width(), 0 );
 		} else {
 			title.setRect( 0, 0, width, 0 );
 		}

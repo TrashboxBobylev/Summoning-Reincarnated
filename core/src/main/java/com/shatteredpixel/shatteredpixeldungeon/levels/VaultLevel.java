@@ -142,7 +142,7 @@ public class VaultLevel extends CityLevel {
 		for (int i = 0; i < 4; i++){
 			addItemToSpawn(createEquipment(0));
 		}
-		addItemToSpawn(new Dart());
+		addItemToSpawn(new Dart().quantity(2));
 		for (int i = 0; i < 5; i++){
 			addItemToSpawn(createConsumabe(0));
 		}
@@ -599,6 +599,11 @@ public class VaultLevel extends CityLevel {
 			cls = VaultElemental.random();
 		}
 		return Reflection.newInstance(cls);
+	}
+
+	@Override
+	public void rollForChampion(Mob m) {
+		//no champions on this level
 	}
 
 	//important to try and preserve mobs that can't spawn in a certain place (e.g. corridors)

@@ -37,6 +37,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.MnemonicPrayer;
@@ -205,6 +206,9 @@ public class MasterThievesArmband extends Artifact {
 							if (type() == 1){
 								Buff.prolong(ch, Blindness.class, debuffDuration);
 								Buff.prolong(ch, Cripple.class, debuffDuration);
+                                if (surprised){
+                                    Buff.prolong(ch, Weakness.class, debuffDuration);
+                                }
 							} else {
 								Buff.prolong(ch, Vertigo.class, debuffDuration);
 							}
@@ -386,7 +390,7 @@ public class MasterThievesArmband extends Artifact {
 				//3 charges per hero lvl at +0, scaling to 4.5 per lvl at +10
 				float chargeGain = (3f + 0.15f*buffedLvl()) * levelPortion;
 				chargeGain *= rechargeModifier();
-				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
+				chargeGain *= rechargeSpeedMultiplier(target);
 
 				partialCharge += chargeGain;
 				while (partialCharge > 1f){

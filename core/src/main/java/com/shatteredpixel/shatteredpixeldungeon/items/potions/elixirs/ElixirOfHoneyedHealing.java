@@ -54,10 +54,10 @@ public class ElixirOfHoneyedHealing extends Elixir {
 	
 	@Override
 	public void apply(Hero hero) {
-		PotionOfHealing.cure(hero);
-		PotionOfHealing.heal(hero);
 		Buff.affect(hero, Hunger.class).satisfy(Hunger.HUNGRY/2f);
 		Talent.onFoodEaten(hero, 1, this);
+		PotionOfHealing.cure(hero);
+		PotionOfHealing.heal(hero);
 	}
 	
 	@Override
@@ -68,7 +68,7 @@ public class ElixirOfHoneyedHealing extends Elixir {
 		}
 
 		GameScene.add( Blob.seed( cell, 240, HoneyGas.class ) );
-		
+
 		Char ch = Actor.findChar(cell);
 		if (ch != null){
 			PotionOfHealing.cure(ch);
