@@ -120,7 +120,7 @@ public class Badges {
 		RESEARCHER_1                ( 22, BadgeType.JOURNAL ),
 		GAMES_PLAYED_1              ( 23, BadgeType.GLOBAL ),
 		HIGH_SCORE_1                ( 24 ),
-		ATTUNEMENT_ATTAINED_1       ( 25 ),
+		ATTUNEMENT_ATTAINED_1       ( CUST+0 ),
 
 		//silver
 		NO_MONSTERS_SLAIN           ( 32 ),
@@ -157,8 +157,8 @@ public class Badges {
 		RESEARCHER_2                ( 55, BadgeType.JOURNAL ),
 		GAMES_PLAYED_2              ( 56, BadgeType.GLOBAL ),
 		HIGH_SCORE_2                ( 57 ),
-		ATTUNEMENT_ATTAINED_2       ( 58 ),
-		ATTUNEMENT_ATTAINED_3       ( 59 ),
+		ATTUNEMENT_ATTAINED_2       ( CUST+1 ),
+		ATTUNEMENT_ATTAINED_3       ( CUST+2 ),
 
 		//gold
 		ENEMY_HAZARDS               ( 64 ),
@@ -189,8 +189,8 @@ public class Badges {
 		RESEARCHER_3                ( 85, BadgeType.JOURNAL ),
 		GAMES_PLAYED_3              ( 86, BadgeType.GLOBAL ),
 		HIGH_SCORE_3                ( 87 ),
-		ATTUNEMENT_ATTAINED_4       ( 88 ),
-		ATTUNEMENT_ATTAINED_5       ( 89 ),
+		ATTUNEMENT_ATTAINED_4       ( CUST+3 ),
+		ATTUNEMENT_ATTAINED_5       ( CUST+4 ),
 
 		//platinum
 		MANY_BUFFS                  ( 96 ),
