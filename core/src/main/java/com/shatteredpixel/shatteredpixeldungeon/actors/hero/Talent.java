@@ -25,6 +25,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
@@ -50,8 +51,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RevealedArea;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ScrollEmpower;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SoulSparking;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TieringEmpower;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TargetActTriggerBuff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TieringEmpower;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.WandEmpower;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Wet;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.generic.ManaStealHost;
@@ -149,7 +150,7 @@ public enum Talent {
 	//Mage T1
 	EMPOWERING_MEAL(32), SCHOLARS_INTUITION(33), LINGERING_MAGIC(34), BACKUP_BARRIER(35),
 	//Mage T2
-	ENERGIZING_MEAL(36), INSCRIBED_POWER(37), WAND_PRESERVATION(38), ARCANE_VISION(39), SHIELD_BATTERY(40), FIGHTING_WIZARDRY(59),
+	ENERGIZING_MEAL(36), INSCRIBED_POWER(37), WAND_PRESERVATION(38), ARCANE_VISION(39), SHIELD_BATTERY(40), FIGHTING_WIZARDRY(Badges.CUST+29),
 	//Mage T3
 	DESPERATE_POWER(41, 3), ALLY_WARP(42, 3),
 	//Battlemage T3
@@ -164,11 +165,11 @@ public enum Talent {
 	TELEFRAG(55, 4), REMOTE_BEACON(56, 4), LONGRANGE_WARP(57, 4),
 
 	//Rogue T1
-	CACHED_RATIONS(64), THIEFS_INTUITION(65), SUCKER_PUNCH(66), PROTECTIVE_SHADOWS(67), ACUTENESS(91),
+	CACHED_RATIONS(64), THIEFS_INTUITION(65), SUCKER_PUNCH(66), PROTECTIVE_SHADOWS(67), ACUTENESS(Badges.CUST+30),
 	//Rogue T2
 	MYSTICAL_MEAL(68), INSCRIBED_STEALTH(69), WIDE_SEARCH(70), SILENT_STEPS(71), ROGUES_FORESIGHT(72),
 	//Rogue T3
-	ENHANCED_RINGS(73, 3), LIGHT_CLOAK(74, 3), EXPLOSIVE_PRIDE(92, 3),
+	ENHANCED_RINGS(73, 3), LIGHT_CLOAK(74, 3), EXPLOSIVE_PRIDE(Badges.CUST+31, 3),
 	//Assassin T3
 	ENHANCED_LETHALITY(75, 3), ASSASSINS_REACH(76, 3), BOUNTY_HUNTER(77, 3),
 	//Freerunner T3
@@ -237,28 +238,28 @@ public enum Talent {
 	RATSISTANCE(215, 4), RATLOMACY(216, 4), RATFORCEMENTS(217, 4),
 
 	//adventurer T1
-	DECENT_MEAL(256), ULTIMATE_INTUITION(257), PRECISE_STRIKE(258), PREPARED_TO_DEFEND(259),
+	DECENT_MEAL(Badges.CUST+0), ULTIMATE_INTUITION(Badges.CUST+1), PRECISE_STRIKE(Badges.CUST+2), PREPARED_TO_DEFEND(Badges.CUST+3),
 	//adventurer T2
-	UPGRADING_MEAL(260), ENERGY_SCROLL(261), DUNGEON_OF_DOOM(262), RUDE_STRIKE(263), MONEY_IS_IMPORTANT(264),
+	UPGRADING_MEAL(Badges.CUST+4), ENERGY_SCROLL(Badges.CUST+5), DUNGEON_OF_DOOM(Badges.CUST+6), RUDE_STRIKE(Badges.CUST+7), MONEY_IS_IMPORTANT(Badges.CUST+8),
 	//adventurer T3
-	AFFECTED_BY_LUCK(265, 3), UNIQUE_ATTENTION(266, 3), SLICE_OF_POWER(267, 3), MEAL_OF_POWER(268, 3),
+	AFFECTED_BY_LUCK(Badges.CUST+9, 3), UNIQUE_ATTENTION(Badges.CUST+10, 3), SLICE_OF_POWER(Badges.CUST+11, 3), MEAL_OF_POWER(Badges.CUST+12, 3),
 
 	//Conjurer T1
-	ATTUNED_MEAL(288), EMPOWERING_INTUITION(289), ENERGY_BREAK(290), SPIRITUAL_BARRIER(291),
+	ATTUNED_MEAL(Badges.CUST+32), EMPOWERING_INTUITION(Badges.CUST+33), ENERGY_BREAK(Badges.CUST+34), SPIRITUAL_BARRIER(Badges.CUST+35),
 	//Conjurer T2
-	INSPIRING_MEAL(292), LIQUID_CASTING(293), ENERGIZED_SUPPORT(294), MANABURN(295), SOULS_BURST(296),
+	INSPIRING_MEAL(Badges.CUST+36), LIQUID_CASTING(Badges.CUST+37), ENERGIZED_SUPPORT(Badges.CUST+38), MANABURN(Badges.CUST+39), SOULS_BURST(Badges.CUST+40),
 	//Conjurer T3
-	NEWBORN_MOTIVATION(297, 3), COMBINED_REFILL(298, 3),
+	NEWBORN_MOTIVATION(Badges.CUST+41, 3), COMBINED_REFILL(Badges.CUST+42, 3),
 	//Soul Wielder T3
-	LEADER_APPRECIATION(299, 3), CONCENTRATED_SUPPORT(300, 3), ETERNAL_FRIENDSHIP(301, 3),
+	LEADER_APPRECIATION(Badges.CUST+43, 3), CONCENTRATED_SUPPORT(Badges.CUST+44, 3), ETERNAL_FRIENDSHIP(Badges.CUST+45, 3),
 	//Will Sorcerer T3
-	VIOLENT_OVERCOMING(302, 3), REJUVENATING_FORCE(303, 3), SPIRITUAL_RESTOCK(304, 3),
+	VIOLENT_OVERCOMING(Badges.CUST+46, 3), REJUVENATING_FORCE(Badges.CUST+47, 3), SPIRITUAL_RESTOCK(Badges.CUST+48, 3),
 	//Ascension T4
-	CHARITY(305, 4), MALICE(306, 4), EGOISM(307, 4),
+	CHARITY(Badges.CUST+49, 4), MALICE(Badges.CUST+50, 4), EGOISM(Badges.CUST+51, 4),
 	//Triad of Power T4
-	DURABILITY_OF_FIGHTER(308, 4), INFLUENCE_OF_MAGICIAN(309, 4), PRECISION_OF_RANGER(310, 4),
+	DURABILITY_OF_FIGHTER(Badges.CUST+52, 4), INFLUENCE_OF_MAGICIAN(Badges.CUST+53, 4), PRECISION_OF_RANGER(Badges.CUST+54, 4),
 	//Hyperblast T4
-	LEVENSDUUR(311, 4), KRACHT(312, 4), VERZWAKKEN(313, 4)
+	LEVENSDUUR(Badges.CUST+55, 4), KRACHT(Badges.CUST+56, 4), VERZWAKKEN(Badges.CUST+57, 4)
 	;
 
 	public static abstract class Cooldown extends FlavourBuff {
