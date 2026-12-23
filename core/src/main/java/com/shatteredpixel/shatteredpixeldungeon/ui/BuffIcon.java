@@ -72,7 +72,7 @@ public class BuffIcon extends Image {
 		if (large){
 			if (icon < BuffIndicator.CUSTOM_THRESHOLD){
 				if (largeFilm == null) largeFilm = new TextureFilm(texture, LRG_SIZE, LRG_SIZE);
-				frame(largeFilm.get(actualIconID(icon, 16)));
+				frame(largeFilm.get(icon));
 			} else {
 				if (largeCustFilm == null) largeCustFilm = new TextureFilm(texture, LRG_SIZE, LRG_SIZE);
 				frame(largeCustFilm.get(icon-BuffIndicator.CUSTOM_THRESHOLD));
@@ -80,15 +80,7 @@ public class BuffIcon extends Image {
 		} else {
 			if (icon < BuffIndicator.CUSTOM_THRESHOLD){
 				if (smallFilm == null ) smallFilm = new TextureFilm(texture, SML_SIZE, SML_SIZE);
-				frame(smallFilm.get(actualIconID(icon, 18)));
-		}
-	}
-
-	public static int actualIconID(int icon, int filmWidth){
-		if (icon > BuffIndicator.NONE){
-			return (icon / 100)-1 + (icon % 100) * filmWidth;
-		} else {
-			return icon;
+				frame(smallFilm.get(icon));
 			} else {
 				if (smallCustFilm == null ) smallCustFilm = new TextureFilm(texture, SML_SIZE, SML_SIZE);
 				frame(smallCustFilm.get(icon-BuffIndicator.CUSTOM_THRESHOLD));
