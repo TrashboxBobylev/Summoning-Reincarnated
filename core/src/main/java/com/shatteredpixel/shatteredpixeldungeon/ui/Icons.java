@@ -38,7 +38,6 @@ public enum Icons {
 
 	//slightly larger title screen icons, spacing for 17x16
 	ENTER,
-	GOLD,
 	RANKINGS,
 	BADGES,
 	NEWS,
@@ -46,7 +45,6 @@ public enum Icons {
 	PREFS,
 	SHPX,
 	JOURNAL,
-	BOBYLEV,
 
 	//grey icons, mainly used for buttons, spacing for 16x16
 	EXIT,
@@ -61,7 +59,6 @@ public enum Icons {
 	STATS,
 	CHALLENGE_GREY,
 	SCROLL_GREY,
-	CONDUCTS_GREY,
 	SEED,
 	LEFTARROW,
 	RIGHTARROW,
@@ -81,7 +78,6 @@ public enum Icons {
 	ARROW,
 	CHALLENGE_COLOR,
 	SCROLL_COLOR,
-	CONDUCTS_COLOR,
 	COPY,
 	PASTE,
 
@@ -131,27 +127,6 @@ public enum Icons {
 	SCROLL_HOLDER,
 	WAND_HOLSTER,
 	POTION_BANDOLIER,
-	CONJURER_BOOK,
-
-	// game modes
-	GAUNTLET,
-	SHRINKING,
-	ENLARGEMENT,
-	EXPLORE,
-	SOULLESS,
-	HELL_CHEST,
-	REAL_TIME,
-	CHAOS,
-    ABYSS_START,
-	CAVES,
-	DARK_AMU,
-    NINE_CHAL,
-    RANDOM_HERO,
-	RANDOM_CONDUCT,
-	DIFFICULTY,
-	BLITZ,
-	YAPD,
-	REAL_GOLD,
 
 	//icons that appear in the about screen, variable spacing
 	LIBGDX,
@@ -164,6 +139,32 @@ public enum Icons {
 	PURIGRO,
 	ARCNOR,
 	ALASTAIR,
+
+	BOBYLEV,
+	GOLD,
+	CONJURER_BOOK,
+	CONDUCTS_GREY,
+	CONDUCTS_COLOR,
+
+	// game modes
+	GAUNTLET,
+	SHRINKING,
+	ENLARGEMENT,
+	EXPLORE,
+	SOULLESS,
+	HELL_CHEST,
+	REAL_TIME,
+	CHAOS,
+	ABYSS_START,
+	CAVES,
+	DARK_AMU,
+	NINE_CHAL,
+	RANDOM_HERO,
+	RANDOM_CONDUCT,
+	DIFFICULTY,
+	BLITZ,
+	YAPD,
+	REAL_GOLD,
 
 	ZACHARY,
 	OMICRONRG,
