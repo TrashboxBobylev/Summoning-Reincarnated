@@ -974,7 +974,7 @@ public class Hero extends Char {
 			SubtilitasSigil.Recharge subForce = buff(SubtilitasSigil.Recharge.class);
 
 			if (!(wep instanceof MissileWeapon)) {
-				dmg += RingOfForce.armedDamageBonus(this);
+				dmg += RingOfForce.armedDamageBonus(this, wep);
 				if (subForce != null && subForce.itemType() == 2){
 					dmg += subForce.armedDamageBonus();
 				}

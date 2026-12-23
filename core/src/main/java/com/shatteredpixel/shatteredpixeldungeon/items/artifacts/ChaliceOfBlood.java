@@ -374,7 +374,7 @@ public class ChaliceOfBlood extends Artifact implements DamageSource {
 					&& Regeneration.regenOn()) {
 				//fully charges in 1000 turns at +0, scaling to 348 turns at +10.
 				float chargeGain = (float) (0.1f*(1f/Math.pow(0.9f, buffedLvl())));
-				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
+				chargeGain *= RingOfEnergy.rechargeSpeedMultiplier(target);
 				partialCharge += chargeGain;
 
 				while (partialCharge >= 1){

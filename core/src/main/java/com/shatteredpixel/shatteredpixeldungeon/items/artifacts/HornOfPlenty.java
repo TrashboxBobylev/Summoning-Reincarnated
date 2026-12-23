@@ -46,7 +46,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.food.Food;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.MeatPie;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Pasty;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.PhantomMeat;
-import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfChallenge;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.levels.AbyssChallengeLevel;
@@ -169,10 +168,10 @@ public class HornOfPlenty extends Artifact {
 		}
 
 		if (type() != 2) {
-			Buff.affect(hero, Hunger.class).satisfy(satietyPerCharge * chargesToUse);
+            Buff.affect(hero, Hunger.class).satisfy(satietyPerCharge * chargesToUse);
             Talent.onFoodEaten(hero, type() == 3 ? 2 : 1, this);
         } else {
-			Buff.affect(hero, DamageBoost.class, chargesToUse*4+Food.TIME_TO_EAT);
+            Buff.affect(hero, DamageBoost.class, chargesToUse*4+Food.TIME_TO_EAT);
 		}
 
 		Statistics.foodEaten++;

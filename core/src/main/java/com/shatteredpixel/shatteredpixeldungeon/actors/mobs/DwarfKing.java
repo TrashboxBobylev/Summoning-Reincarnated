@@ -231,7 +231,7 @@ public class DwarfKing extends Mob {
 		//fight is between heroes and summons in 2nd phase, so we return at the end of this block
 		} else if (phase == 2) {
 
-			boolean isChallenged = Dungeon.isChallenged(Challenges.STRONGER_BOSSES);
+			boolean isChallenged = Dungeon.badderBosses();
 			int totalSummons = isChallenged ? SECOND_SUMMONS_CHAL : SECOND_PHASE_SUMMONS;
 
 			//first round of summons, just ghouls

@@ -42,7 +42,6 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.Identification;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
-import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfIdentify;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
@@ -293,12 +292,12 @@ public class TalismanOfForesight extends Artifact {
 							if (ch != null && ch.alignment != Char.Alignment.ALLY){
 								if (ch.buff(GuidingLight.Illuminated.class) != null){
 									ch.damage(hero.lvl+5, GuidingLight.INSTANCE);
-									earnedExp += 60;
+									exp += 60;
 								} else {
 									artifactProc(ch, visiblyUpgraded(), (int) (3 + dist * 1.08f));
 									Buff.affect(ch, GuidingLight.Illuminated.class);
 									Buff.affect(ch, GuidingLight.WasIlluminatedTracker.class);
-									earnedExp += 30;
+									exp += 30;
 								}
 								if (ch.isActive()) {
 									Buff.affect(ch, Paralysis.class, 2f);

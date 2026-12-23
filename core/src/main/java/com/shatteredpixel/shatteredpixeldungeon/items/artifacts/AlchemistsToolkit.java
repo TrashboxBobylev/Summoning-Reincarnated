@@ -554,7 +554,7 @@ public class AlchemistsToolkit extends Artifact {
 						&& Regeneration.regenOn()) {
 					//140 turns to charge at full, 92 turns to charge at 0/8
 					float chargeGain = 1 / (140f - (chargeCap - charge)*6f);
-					chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
+					chargeGain *= RingOfEnergy.rechargeSpeedMultiplier(target);
 					partialCharge += chargeGain;
 
 					while (partialCharge >= 1) {

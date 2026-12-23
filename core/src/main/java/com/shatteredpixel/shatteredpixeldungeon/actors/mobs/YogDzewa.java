@@ -45,7 +45,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.yapdvariants.Stronge
 import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
-import com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.PurpleParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
@@ -390,10 +389,8 @@ public class YogDzewa extends Mob {
 				for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++){
 					Ballistica b = new Ballistica(pos, pos + PathFinder.NEIGHBOURS8[i], Ballistica.STOP_SOLID);
 					for (int p : b.path){
-						TargetedCell targetedCell = GameScene.targetedCell(p, 0xFF0000, 1f);
-						if (targetedCell != null)
-							targetedCell.alpha = 2f;
-						affectedCells.add(p);
+                        GameScene.targetedCell(p, 0xFF0000, 2f);
+                        affectedCells.add(p);
 					}
 				}
 				spend(TICK);

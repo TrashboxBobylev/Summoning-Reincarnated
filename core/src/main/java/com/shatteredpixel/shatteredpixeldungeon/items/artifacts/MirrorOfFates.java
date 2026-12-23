@@ -365,7 +365,7 @@ public class MirrorOfFates extends Artifact {
                         float missing = (chargeCap - charge);
                         if (buffedLvl() > 7) missing += 8 * (buffedLvl() - 7) / 3f;
                         float turnsToCharge = (60 - missing);
-                        turnsToCharge /= RingOfEnergy.artifactChargeMultiplier(target);
+                        turnsToCharge /= RingOfEnergy.rechargeSpeedMultiplier(target);
                         float chargeToGain = (1f / turnsToCharge);
                         partialCharge += chargeToGain;
                     }

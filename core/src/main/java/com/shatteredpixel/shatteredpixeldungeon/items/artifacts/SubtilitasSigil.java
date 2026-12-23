@@ -218,7 +218,7 @@ public class SubtilitasSigil extends Artifact {
             LockedFloor lock = target.buff(LockedFloor.class);
             if (charge < chargeCap && !cursed && (lock == null || lock.regenOn())) {
                 //600 turns to a full charge
-                partialCharge += (1/6f) * RingOfEnergy.artifactChargeMultiplier(target);
+                partialCharge += (1/6f) * RingOfEnergy.rechargeSpeedMultiplier(target);
                 while (partialCharge >= 1){
                     charge++;
                     partialCharge--;

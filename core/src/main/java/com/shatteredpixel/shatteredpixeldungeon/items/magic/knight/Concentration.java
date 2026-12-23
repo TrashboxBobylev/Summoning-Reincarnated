@@ -58,8 +58,9 @@ public class Concentration extends AdHocSpell {
                 Sample.INSTANCE.play(Assets.Sounds.LULLABY);
                 Regeneration.regenerate(hero, intHeal(type()));
                 new Flare(10, 64).color(0xFFFFFF, true).show(Dungeon.hero.sprite.parent, DungeonTilemap.tileCenterToWorld(hero.pos), 1.5f);
-                if (isEmpowered())
-                    Buff.affect(hero, MonkEnergy.MonkAbility.Meditate.MeditateResistance.class, hero.cooldown());
+                //FIXME: replicate with new format
+                //if (isEmpowered())
+                //    Buff.affect(hero, MonkEnergy.MonkAbility.Meditate.MeditateResistance.class);
             }
         });
         hero.busy();

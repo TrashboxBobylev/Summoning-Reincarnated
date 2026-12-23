@@ -70,7 +70,7 @@ public class TriadFighter extends BaseTriadAlly {
             }
         }
         if (Dungeon.hero.pointsInTalent(Talent.DURABILITY_OF_FIGHTER) > 3){
-            damage += RingOfForce.armedDamageBonus(Dungeon.hero);
+            damage += RingOfForce.armedDamageBonus(Dungeon.hero, Dungeon.hero.belongings.weapon());
         }
         return damage;
     }
@@ -143,7 +143,7 @@ public class TriadFighter extends BaseTriadAlly {
     @Override
     public void damage(int dmg, DamageSource src) {
         if (Dungeon.hero.pointsInTalent(Talent.DURABILITY_OF_FIGHTER) > 3){
-            dmg *= (int)Math.ceil(dmg * RingOfTenacity.damageMultiplier( Dungeon.hero ));
+            dmg *= (int)Math.ceil(dmg * RingOfTenacity.effectiveDamageMultiplier( Dungeon.hero ));
         }
         super.damage(dmg, src);
     }
