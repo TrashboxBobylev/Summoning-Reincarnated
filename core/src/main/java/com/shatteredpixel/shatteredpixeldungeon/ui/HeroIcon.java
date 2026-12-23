@@ -61,8 +61,8 @@ public class HeroIcon extends Image {
 	public static final int MONK        = 9;
 	public static final int PRIEST      = 10;
 	public static final int PALADIN     = 11;
-	public static final int SOUL_WIELDER  = 12;
-	public static final int WILL_SORCERER = 13;
+	public static final int SOUL_WIELDER  = CUST+0;
+	public static final int WILL_SORCERER = CUST+1;
 
 	//abilities
 	public static final int HEROIC_LEAP     = 16;
@@ -84,9 +84,9 @@ public class HeroIcon extends Image {
 	public static final int TRINITY         = 32;
 	public static final int POWER_OF_MANY   = 33;
 	public static final int RATMOGRIFY      = 34;
-	public static final int ASCENSION       = 35;
-	public static final int TRIAD_OF_POWER  = 36;
-	public static final int HYPERBLAST      = 37;
+	public static final int ASCENSION       = CUST+2;
+	public static final int TRIAD_OF_POWER  = CUST+3;
+	public static final int HYPERBLAST      = CUST+4;
 
 	//cleric spells
 	public static final int GUIDING_LIGHT   = 40;
@@ -128,7 +128,7 @@ public class HeroIcon extends Image {
 	public static final int SNIPERS_MARK    = 108;
 	public static final int WEAPON_SWAP     = 109;
 	public static final int MONK_ABILITIES  = 110;
-	public static final int MANA            = 111;
+	public static final int MANA            = CUST+5;
 
 	private static TextureFilm custFilm;
 
@@ -164,13 +164,4 @@ public class HeroIcon extends Image {
 			frame(custFilm.get(icon-CUSTOM_THRESHOLD));
 		}
 	}
-
-	public HeroIcon(int id){
-		super( Assets.Interfaces.HERO_ICONS );
-		if (film == null){
-			film = new TextureFilm(texture, SIZE, SIZE);
-		}
-		frame(film.get(id));
-	}
-
 }
