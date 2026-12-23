@@ -24,7 +24,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.AttunementItem;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -337,9 +336,8 @@ public class ItemSlot extends Button {
 			if (((TypedItem) item).canHaveLevels()){
 				showLevel(level);
 			}
-			type = new Image(Assets.Sprites.ITEM_ICONS);
-			int icon = ((TypedItem) item).getTypeIcon();
-			type.frame(ItemSpriteSheet.Icons.film.get(icon));
+			type = new Image(ItemSpriteSheet.Icons.getTex(((TypedItem) item).getTypeIcon()));
+			type.frame(ItemSpriteSheet.Icons.getFrame(((TypedItem) item).getTypeIcon()));
 			if (item.isReinforced() && !((TypedItem) item).canSwitchTypes())
 				type.tint(0x1a160c, 0.75f);
 			add(type);
