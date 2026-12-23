@@ -53,6 +53,11 @@ public class ItemSpriteSheet {
 		return x + WIDTH*y;
 	}
 
+	private static int cxy(int x, int y){
+		x -= 1; y -= 1;
+		return CUSTOM_THRESHOLD + x + WIDTH*y;
+	}
+
 	private static void assignItemRect( int item, int width, int height ){
 		if (item < CUSTOM_THRESHOLD){
 			int x = (item % WIDTH) * SIZE;
@@ -139,9 +144,9 @@ public class ItemSpriteSheet {
 	public static final int PETAL           = UNCOLLECTIBLE+4;
 	public static final int SANDBAG         = UNCOLLECTIBLE+5;
 	public static final int SPIRIT_ARROW    = UNCOLLECTIBLE+6;
-	public static final int SPIRIT_BLAST    = UNCOLLECTIBLE+7;
-	public static final int SUPER_SHOT      = UNCOLLECTIBLE+11;
-	public static final int SPIRIT_DART     = UNCOLLECTIBLE+12;
+	public static final int SPIRIT_BLAST    = CUST+0;
+	public static final int SUPER_SHOT      = CUST+1;
+	public static final int SPIRIT_DART     = CUST+2;
 
 	public static final int TENGU_BOMB      = UNCOLLECTIBLE+8;
 	public static final int TENGU_SHOCKER   = UNCOLLECTIBLE+9;
@@ -205,9 +210,9 @@ public class ItemSpriteSheet {
 	public static final int BOW_FRAGMENT    = MISC_CONSUMABLE +19;
 	public static final int BROKEN_HILT     = MISC_CONSUMABLE +20;
 	public static final int TORN_PAGE       = MISC_CONSUMABLE +21;
-	public static final int ARMOR_REMAINS   = MISC_CONSUMABLE +22;
-	public static final int SPELL_PAGE      = MISC_CONSUMABLE +23;
-	public static final int TRINKET_CATA    = MISC_CONSUMABLE +24;
+	public static final int ARMOR_REMAINS   = CUST+3;
+	public static final int SPELL_PAGE      = CUST+4;
+	public static final int TRINKET_CATA    = MISC_CONSUMABLE +22;
 
 
 	static{
@@ -249,16 +254,16 @@ public class ItemSpriteSheet {
 	public static final int FROST_BOMB      = BOMBS+3;
 	public static final int REGROWTH_BOMB   = BOMBS+4;
 	public static final int SMOKE_BOMB      = BOMBS+5;
-	public static final int FLASHBANG       = BOMBS+6;
-	public static final int HOLY_BOMB       = BOMBS+7;
-	public static final int WOOLY_BOMB      = BOMBS+14;
-	public static final int NOISEMAKER      = BOMBS+9;
-	public static final int ARCANE_BOMB     = BOMBS+10;
+	public static final int FLASHBANG       = cxy(1, 2);
+	public static final int HOLY_BOMB       = cxy(2, 2);
+	public static final int WOOLY_BOMB      = BOMBS+8;
+	public static final int NOISEMAKER      = HOLY_BOMB+1;
+	public static final int ARCANE_BOMB     = HOLY_BOMB+2;
 	public static final int SHRAPNEL_BOMB   = BOMBS+11;
-	public static final int WEB_BOMB        = BOMBS+12;
-	public static final int SUPPLY_BOMB     = BOMBS+13;
-	public static final int SHRINK_BOMB     = BOMBS+8;
-	public static final int CHAOS_BOMB      = BOMBS+15;
+	public static final int WEB_BOMB        = HOLY_BOMB+3;
+	public static final int SUPPLY_BOMB     = HOLY_BOMB+4;
+	public static final int SHRINK_BOMB     = HOLY_BOMB+5;
+	public static final int CHAOS_BOMB      = HOLY_BOMB+6;
 
 	static{
 		assignItemRect(BOMB,            10, 13);
@@ -279,7 +284,7 @@ public class ItemSpriteSheet {
 		assignItemRect(CHAOS_BOMB,      13, 12);
 	}
 
-	private static final int SUMM_WEAPONS  =                                xy(9, 9);
+	private static final int SUMM_WEAPONS  =                                cxy(1, 3);
 	public static final int STONE_HAMMER = SUMM_WEAPONS+0;
 	public static final int A_STABBER    = SUMM_WEAPONS+1;
 	public static final int PIKE         = SUMM_WEAPONS+2;
@@ -287,6 +292,8 @@ public class ItemSpriteSheet {
 	public static final int JJANGO       = SUMM_WEAPONS+4;
 	public static final int CANE         = SUMM_WEAPONS+5;
 	public static final int GONG         = SUMM_WEAPONS+6;
+	public static final int TOY_KNIFE    = SUMM_WEAPONS+7;
+	public static final int CLEAVER      = SUMM_WEAPONS+8;
 
 	static {
 		assignItemRect(STONE_HAMMER, 16, 16);
@@ -296,6 +303,8 @@ public class ItemSpriteSheet {
 		assignItemRect(JJANGO, 15, 16);
 		assignItemRect(CANE, 15, 16);
 		assignItemRect(GONG, 16, 16);
+		assignItemRect(TOY_KNIFE,11, 12);
+		assignItemRect(CLEAVER,         15, 16);
 	}
 
 	private static final int WEP_TIER1      =                               xy(1, 7);   //8 slots
@@ -305,7 +314,6 @@ public class ItemSpriteSheet {
 	public static final int RAPIER          = WEP_TIER1+3;
 	public static final int DAGGER          = WEP_TIER1+4;
 	public static final int MAGES_STAFF     = WEP_TIER1+5;
-	public static final int TOY_KNIFE       = WEP_TIER1+6;
 	static{
 		assignItemRect(WORN_SHORTSWORD, 13, 13);
 		assignItemRect(CUDGEL,          15, 15);
@@ -313,7 +321,6 @@ public class ItemSpriteSheet {
 		assignItemRect(RAPIER,          13, 14);
 		assignItemRect(DAGGER,          12, 13);
 		assignItemRect(MAGES_STAFF,     15, 16);
-		assignItemRect(TOY_KNIFE,       11, 12);
 	}
 
 	private static final int WEP_TIER2      =                               xy(9, 7);   //8 slots
@@ -339,7 +346,6 @@ public class ItemSpriteSheet {
 	public static final int ROUND_SHIELD    = WEP_TIER3+3;
 	public static final int SAI             = WEP_TIER3+4;
 	public static final int WHIP            = WEP_TIER3+5;
-	public static final int CLEAVER         = WEP_TIER3+6;
 	static{
 		assignItemRect(SWORD,           14, 14);
 		assignItemRect(MACE,            15, 15);
@@ -347,7 +353,6 @@ public class ItemSpriteSheet {
 		assignItemRect(ROUND_SHIELD,    16, 16);
 		assignItemRect(SAI,             16, 16);
 		assignItemRect(WHIP,            14, 14);
-		assignItemRect(CLEAVER,         15, 16);
 	}
 
 	private static final int WEP_TIER4      =                               xy(9, 8);   //8 slots
@@ -389,6 +394,7 @@ public class ItemSpriteSheet {
 	                                                                                    //8 free slots
 
 	private static final int MISSILE_WEP    =                               xy(1, 10);  //16 slots. 3 per tier + bow
+	private static final int MISSILE_WEP_SUMM =                             cxy(1, 4);
 	public static final int SPIRIT_BOW      = MISSILE_WEP+0;
 	
 	public static final int THROWING_SPIKE  = MISSILE_WEP+1;
@@ -400,18 +406,18 @@ public class ItemSpriteSheet {
 	public static final int THROWING_CLUB   = MISSILE_WEP+6;
 	
 	public static final int THROWING_SPEAR  = MISSILE_WEP+7;
-	public static final int BOLAS           = MISSILE_WEP+8;
-	public static final int KUNAI           = MISSILE_WEP+9;
+	public static final int BOLAS           = MISSILE_WEP_SUMM+0;
+	public static final int KUNAI           = MISSILE_WEP_SUMM+1;
 	
-	public static final int JAVELIN         = MISSILE_WEP+10;
-	public static final int TOMAHAWK        = MISSILE_WEP+11;
-	public static final int BOOMERANG       = MISSILE_WEP+12;
+	public static final int JAVELIN         = MISSILE_WEP_SUMM+2;
+	public static final int TOMAHAWK        = MISSILE_WEP_SUMM+3;
+	public static final int BOOMERANG       = MISSILE_WEP_SUMM+4;
 	
-	public static final int TRIDENT         = MISSILE_WEP+13;
-	public static final int THROWING_HAMMER = MISSILE_WEP+14;
-	public static final int FORCE_CUBE      = MISSILE_WEP+15;
-	public static final int LIGHT_KNIFE     = MISSILE_WEP+29;
-	public static final int QUIVER_ARROW    = MISSILE_WEP+31;
+	public static final int TRIDENT         = MISSILE_WEP_SUMM+5;
+	public static final int THROWING_HAMMER = MISSILE_WEP_SUMM+6;
+	public static final int FORCE_CUBE      = MISSILE_WEP_SUMM+7;
+	public static final int LIGHT_KNIFE     = MISSILE_WEP_SUMM+8;
+	public static final int QUIVER_ARROW    = MISSILE_WEP_SUMM+9;
 
 	static{
 		assignItemRect(SPIRIT_BOW,      16, 16);
@@ -471,10 +477,10 @@ public class ItemSpriteSheet {
 	public static final int ARMOR_HUNTRESS  = ARMOR+8;
 	public static final int ARMOR_DUELIST   = ARMOR+9;
 	public static final int ARMOR_CLERIC    = ARMOR+10;
-	public static final int ARMOR_SCOUT     = ARMOR+11;
-	public static final int ARMOR_ADVENTURER= ARMOR+12;
-	public static final int ARMOR_CONJURER  = ARMOR+13;
-	public static final int ARMOR_T6CONJURER= ARMOR+14;
+	public static final int ARMOR_SCOUT     = CUST+11;
+	public static final int ARMOR_ADVENTURER= CUST+12;
+	public static final int ARMOR_CONJURER  = CUST+13;
+	public static final int ARMOR_T6CONJURER= CUST+14;
 	static{
 		assignItemRect(ARMOR_CLOTH,     15, 12);
 		assignItemRect(ARMOR_LEATHER,   14, 13);
@@ -493,14 +499,14 @@ public class ItemSpriteSheet {
 		assignItemRect(ARMOR_T6CONJURER,15, 15);
 	}
 
-	private static final int STAFF_T1       =                               xy(1, 34);
+	private static final int STAFF_T1       =                               cxy(1, 5);
 	public static final int FROGGIT_STAFF     = STAFF_T1+0;
 
 	static {
 		assignItemRect(FROGGIT_STAFF, 14, 14);
 	}
 
-	private static final int STAFF_T2       =                               xy(7, 34);
+	private static final int STAFF_T2       =                               cxy(7, 5);
 	public static final int GREY_RAT_STAFF      = STAFF_T2+0;
 	public static final int GNOLL_HUNTER_STAFF  = STAFF_T2+1;
 	public static final int WOOLY_STAFF         = STAFF_T2+2;
@@ -511,7 +517,7 @@ public class ItemSpriteSheet {
 		assignItemRect(WOOLY_STAFF, 16, 16);
 	}
 
-	private static final int STAFF_T3       =                               xy(1, 35);
+	private static final int STAFF_T3       =                               cxy(1, 6);
 	public static final int SKELETON_STAFF      = STAFF_T3+0;
 	public static final int SLIME_STAFF         = STAFF_T3+1;
 	public static final int CHICKEN_STAFF       = STAFF_T3+2;
@@ -526,7 +532,7 @@ public class ItemSpriteSheet {
 		assignItemRect(CROW_STAFF,         15, 16);
 	}
 
-	private static final int STAFF_T4       =                               xy(7, 35);
+	private static final int STAFF_T4       =                               cxy(7, 6);
 	public static final int WIZARD_STAFF              = STAFF_T4+0;
 	public static final int ROBO_STAFF                = STAFF_T4+1;
 	public static final int ROSE_STAFF                = STAFF_T4+2;
@@ -539,7 +545,7 @@ public class ItemSpriteSheet {
 		assignItemRect(FROST_ELEMENTAL_STAFF,  15, 15);
 	}
 
-	private static final int STAFF_T5       =                               xy(1, 36);
+	private static final int STAFF_T5       =                               cxy(1, 7);
 	public static final int GOO_STAFF    = STAFF_T5+0;
 	public static final int GASTER_STAFF = STAFF_T5+1;
 	public static final int IMP_STAFF    = STAFF_T5+2;
@@ -683,7 +689,7 @@ public class ItemSpriteSheet {
 		assignItemRect(SPYGLASS,        15, 15);
 	}
 
-	private static final int SUMM_MISCS     =                               xy(1, 40);
+	private static final int SUMM_MISCS     =                               cxy(1, 10);
 	public static final int ROPES           = SUMM_MISCS+1;
 	public static final int RUNIC_SHOT      = SPIRIT_DART+1;
 	public static final int CLEAN_WATER     = SUMM_MISCS+0;
@@ -695,6 +701,10 @@ public class ItemSpriteSheet {
 	public static final int SLINGSHOT       = SUMM_MISCS+7;
     public static final int ATT_MASTERY     = SUMM_MISCS+8;
 	public static final int PERK_MASTERY    = SUMM_MISCS+9;
+	public static final int BREW_FROSTBURN	= SUMM_MISCS+10;
+	public static final int ELIXIR_ATTUNED  = SUMM_MISCS+11;
+	public static final int TYPE_MANAGER    = SUMM_MISCS+12;
+	public static final int ENCHANT_TRANSFER= SUMM_MISCS+13;
 	static {
 		assignItemRect(ROPES, 16, 16);
 		assignItemRect(RUNIC_SHOT, 13, 13);
@@ -707,6 +717,10 @@ public class ItemSpriteSheet {
 		assignItemRect(SLINGSHOT, 12, 13);
         assignItemRect(ATT_MASTERY, 14, 16);
 		assignItemRect(PERK_MASTERY, 13, 16);
+		assignItemRect(BREW_FROSTBURN,  11, 13);
+		assignItemRect(ELIXIR_ATTUNED,  12, 14);
+		assignItemRect(TYPE_MANAGER,     8, 16);
+		assignItemRect(ENCHANT_TRANSFER,15, 14);
 	}
 
 	private static final int SCROLLS        =                               xy(1, 20);  //16 slots
@@ -828,7 +842,6 @@ public class ItemSpriteSheet {
 	public static final int BREW_BLIZZARD   = BREWS+1;
 	public static final int BREW_SHOCKING   = BREWS+2;
 	public static final int BREW_CAUSTIC    = BREWS+3;
-	public static final int BREW_FROSTBURN	= BREWS+6;
 	public static final int BREW_AQUA       = BREWS+4;
 	public static final int BREW_UNSTABLE   = BREWS+5;
 
@@ -840,7 +853,6 @@ public class ItemSpriteSheet {
 	public static final int ELIXIR_TOXIC    = ELIXIRS+4;
 	public static final int ELIXIR_ICY      = ELIXIRS+5;
 	public static final int ELIXIR_ARCANE   = ELIXIRS+6;
-	public static final int ELIXIR_ATTUNED  = ELIXIRS-1;
 	public static final int ELIXIR_FEATHER  = ELIXIRS+7;
 	static{
 		for (int i = BREWS; i < BREWS+16; i++)
@@ -849,7 +861,6 @@ public class ItemSpriteSheet {
 		assignItemRect(BREW_INFERNAL,   11, 13);
 		assignItemRect(BREW_BLIZZARD,   11, 13);
 		assignItemRect(BREW_UNSTABLE,   11, 13);
-		assignItemRect(BREW_FROSTBURN,  11, 13);
 		assignItemRect(BREW_AQUA,        9, 11);
 	}
 
@@ -869,8 +880,6 @@ public class ItemSpriteSheet {
 	public static final int SUMMON_ELE_FROST= SPELLS+12;
 	public static final int SUMMON_ELE_SHOCK= SPELLS+13;
 	public static final int SUMMON_ELE_CHAOS= SPELLS+14;
-	public static final int TYPE_MANAGER    = SPELLS+14+16;
-	public static final int ENCHANT_TRANSFER= SPELLS+15+16;
 
 	static{
 		assignItemRect(WILD_ENERGY,     6, 15);
@@ -890,9 +899,6 @@ public class ItemSpriteSheet {
 		assignItemRect(SUMMON_ELE_FROST, 8, 16);
 		assignItemRect(SUMMON_ELE_SHOCK, 8, 16);
 		assignItemRect(SUMMON_ELE_CHAOS, 8, 16);
-
-		assignItemRect(TYPE_MANAGER,     8, 16);
-		assignItemRect(ENCHANT_TRANSFER,15, 14);
 	}
 	
 	private static final int FOOD       =                                   xy(1, 28);  //16 slots
@@ -981,7 +987,7 @@ public class ItemSpriteSheet {
 	public static final int BANDOLIER   = BAGS+4;
 	public static final int HOLSTER     = BAGS+5;
 	public static final int VIAL        = BAGS+6;
-	public static final int BOOK        = BAGS+7;
+	public static final int BOOK        = CUST+10;
 	static{
 		assignItemRect(WATERSKIN,   16, 14);
 		assignItemRect(BACKPACK,    16, 16);
@@ -1021,7 +1027,7 @@ public class ItemSpriteSheet {
 	 * }
 	 ***********************/
 
-	private static final int C_SPELLS =                                    xy(1, 37);
+	private static final int C_SPELLS =                                    cxy(1, 8);
 	public static final int STARS           = C_SPELLS +0;
 	public static final int HEAL            = C_SPELLS +1;
 	public static final int ZAP             = C_SPELLS +2;
@@ -1031,14 +1037,14 @@ public class ItemSpriteSheet {
 	public static final int CLONE           = C_SPELLS +6;
 	public static final int GONER           = C_SPELLS +7;
 
-	private static final int C_KNIGHT = xy(1, 38);
+	private static final int C_KNIGHT = cxy(1, 9);
 	public static final int PUNCH           = C_KNIGHT +0;
 	public static final int HEALKI          = C_KNIGHT +1;
 	public static final int BOOM            = C_KNIGHT +2;
 	public static final int SPREAD          = C_KNIGHT +3;
 	public static final int FLOWER          = C_KNIGHT +4;
 
-	private static final int C_SOUL_REAVER = xy(9, 38);
+	private static final int C_SOUL_REAVER = cxy(9, 9);
 	public static final int SR_OFFENSE      = C_SOUL_REAVER +0;
 	public static final int SR_DEFENSE      = C_SOUL_REAVER +1;
 	public static final int SR_MAGICAL      = C_SOUL_REAVER +2;
@@ -1067,7 +1073,7 @@ public class ItemSpriteSheet {
 		assignItemRect(SR_SUPPORT, 10, 9);
 	}
 
-	public static final int BEHAVIOR_ICONS = xy(1, 33);
+	public static final int BEHAVIOR_ICONS = CUST+6;
 	public static final int BEHAVIOR_REACTIVE   = BEHAVIOR_ICONS+0;
 	public static final int BEHAVIOR_DEFENSIVE  = BEHAVIOR_ICONS+1;
 	public static final int BEHAVIOR_AGGRESSIVE = BEHAVIOR_ICONS+2;
@@ -1080,7 +1086,7 @@ public class ItemSpriteSheet {
 		assignItemRect(BEHAVIOR_PASSIVE,   12, 12);
 	}
 
-	private static final int TREASURE_BAGS = xy(1, 39);
+	private static final int TREASURE_BAGS = cxy(1, 11);
 	public static final int BAG_SEEDS       = TREASURE_BAGS+0;
 	public static final int BAG_POTIONS     = TREASURE_BAGS+1;
 	public static final int BAG_STONES      = TREASURE_BAGS+2;
@@ -1095,7 +1101,7 @@ public class ItemSpriteSheet {
 			assignItemRect(i, 14, 15);
 	}
 
-	private static final int WONDOROUS_SCROLLS =                               xy(1, 41);  //16 slots
+	private static final int WONDOROUS_SCROLLS =                               cxy(1, 12);  //16 slots
 	public static final int WONDOROUS_KAUNAN   = WONDOROUS_SCROLLS+0;
 	public static final int WONDOROUS_SOWILO   = WONDOROUS_SCROLLS+1;
 	public static final int WONDOROUS_LAGUZ    = WONDOROUS_SCROLLS+2;
@@ -1113,7 +1119,7 @@ public class ItemSpriteSheet {
 			assignItemRect(i, 15, 14);
 	}
 
-	private static final int SUMM_ARTIFACTS   =                               xy(1, 42);  //16 slots
+	private static final int SUMM_ARTIFACTS   =                               cxy(7, 7);  //16 slots
 	public static final int SIGIL             = SUMM_ARTIFACTS+0;
 	public static final int MIRROR            = SUMM_ARTIFACTS+1;
 	public static final int BATTERY           = SUMM_ARTIFACTS+2;
@@ -1127,7 +1133,7 @@ public class ItemSpriteSheet {
 		assignItemRect(QUIVER, 15, 14);
 	}
 
-	private static final int TYPE_ICONS        =                               xy(1, 43);  //16 slots
+	private static final int TYPE_ICONS        =                               cxy(1, 13);  //16 slots
 	public static final int TYPE_1           = TYPE_ICONS+0;
 	public static final int TYPE_2           = TYPE_ICONS+1;
 	public static final int TYPE_3           = TYPE_ICONS+2;
@@ -1157,6 +1163,11 @@ public class ItemSpriteSheet {
 		private static int xy(int x, int y){
 			x -= 1; y -= 1;
 			return x + WIDTH*y;
+		}
+
+		private static int cxy(int x, int y){
+			x -= 1; y -= 1;
+			return CUSTOM_THRESHOLD + x + WIDTH*y;
 		}
 
 		private static void assignIconRect( int item, int width, int height ){
@@ -1216,7 +1227,7 @@ public class ItemSpriteSheet {
 			assignIconRect( RING_WEALTH,        7, 6 );
 		}
 
-		private static final int BEHAVIORS =                                 xy(1, 2);
+		private static final int BEHAVIORS =                                 cxy(1, 1);
 
 		public static final int BEHAVIOR_REACT  = BEHAVIORS+0;
 		public static final int BEHAVIOR_DEFEND = BEHAVIORS+1;
@@ -1270,7 +1281,7 @@ public class ItemSpriteSheet {
 		public static final int SCROLL_PSIBLAST = EXOTIC_SCROLLS+9;
 		public static final int SCROLL_DREAD    = EXOTIC_SCROLLS+10;
 		public static final int SCROLL_METAMORPH= EXOTIC_SCROLLS+11;
-		public static final int SCROLL_ATTUNED  = SCROLL_SIREN+16;
+		public static final int SCROLL_ATTUNED  = cxy(5, 1);
 		static {
 			assignIconRect( SCROLL_ENCHANT,     7, 7 );
 			assignIconRect( SCROLL_DIVINATE,    7, 6 );
@@ -1291,7 +1302,7 @@ public class ItemSpriteSheet {
 
 		private static final int POTIONS        =                            xy(1, 6);  //16 slots
 		public static final int POTION_STRENGTH = POTIONS+0;
-		public static final int POTION_HEALING  = POTIONS+1;
+		public static final int POTION_HEALING  = cxy(6, 1);
 		public static final int POTION_MINDVIS  = POTIONS+2;
 		public static final int POTION_FROST    = POTIONS+3;
 		public static final int POTION_LIQFLAME = POTIONS+4;
@@ -1304,7 +1315,7 @@ public class ItemSpriteSheet {
 		public static final int POTION_EXP      = POTIONS+11;
 		static {
 			assignIconRect( POTION_STRENGTH,    7, 7 );
-			assignIconRect( POTION_HEALING,     6, 7 );
+			assignIconRect( POTION_HEALING,     7, 7 );
 			assignIconRect( POTION_MINDVIS,     7, 5 );
 			assignIconRect( POTION_FROST,       7, 7 );
 			assignIconRect( POTION_LIQFLAME,    5, 7 );
@@ -1345,7 +1356,7 @@ public class ItemSpriteSheet {
 			assignIconRect( POTION_DIVINE,      7, 7 );
 		}
 
-		private static final int WONDOROUS_SCROLLS =                        xy(1, 8);  //16 slots
+		private static final int WONDOROUS_SCROLLS =                        cxy(1, 2);  //16 slots
 		public static final int SCROLL_MAGINFUSION   = WONDOROUS_SCROLLS+0;
 		public static final int SCROLL_DISCOVERY     = WONDOROUS_SCROLLS+1;
 		public static final int SCROLL_ENLIGHTEMENT  = WONDOROUS_SCROLLS+2;
@@ -1371,9 +1382,9 @@ public class ItemSpriteSheet {
 			assignIconRect(SCROLL_VIOLENCE,      6, 6);
 		}
 
-		public static final int TYPE_1 = xy(15, 1);
-		public static final int TYPE_2 = xy(15, 2);
-		public static final int TYPE_3 = xy(15, 3);
+		public static final int TYPE_1 = cxy(15, 1);
+		public static final int TYPE_2 = cxy(15, 2);
+		public static final int TYPE_3 = cxy(15, 3);
 		public static final int TYPE_1_GOLDEN = TYPE_1+1;
 		public static final int TYPE_2_GOLDEN = TYPE_2+1;
 		public static final int TYPE_3_GOLDEN = TYPE_3+1;
